@@ -1,0 +1,1862 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Ôn phỏng vấn IT nhà máy · ERP / MES</title>
+<meta name="claude:search" content="Bo the on phong van (flashcard) cho vi tri IT nha may lam he thong ERP/MES: 95 the chia 11 nhom gom nen tang ERP/MES, quy trinh san xuat, ke chuyen du an, SQL, lap trinh, tich hop he thong, ha tang IT xuong, van hoa lam viec Nhat, tinh huong, cau hoi nguoc va dam phan luong. Moi the co cau hoi, dap an, vi du doi thuong va vi du code; nguoi dung danh dau thuoc hay chua, tu go cau tra lori va xuat bai lam ra file txt. Giao dien sang toi, giong mot bo the ghi nho hoc tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: thanh lọc dính trên cùng - vùng thẻ chiếm phần giữa - thanh thao tác dưới cùng */
+  :root {
+    --bg: #F1F4F3;
+    --surface: #FFFFFF;
+    --surface-2: #E7ECEA;
+    --fg: #14201E;
+    --muted: #5C6B67;
+    --line: #D6DEDB;
+    --accent: #0B6B63;
+    --accent-soft: #DCEEEB;
+    --warn: #A95A24;
+    --warn-soft: #F6E7DA;
+    --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D1413;
+      --surface: #161F1D;
+      --surface-2: #1E2A27;
+      --fg: #E4EBE9;
+      --muted: #94A4A0;
+      --line: #27342F;
+      --accent: #5CC9BE;
+      --accent-soft: #15302D;
+      --warn: #E0A268;
+      --warn-soft: #33241A;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D1413;
+    --surface: #161F1D;
+    --surface-2: #1E2A27;
+    --fg: #E4EBE9;
+    --muted: #94A4A0;
+    --line: #27342F;
+    --accent: #5CC9BE;
+    --accent-soft: #15302D;
+    --warn: #E0A268;
+    --warn-soft: #33241A;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  img { max-width: 100%; }
+  [hidden]:not([hidden=until-found i]) { display: none !important; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: var(--surface);
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---- Thanh trên ---- */
+  header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 15;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .head-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-block: 12px 8px;
+  }
+  .brand {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .counts {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .counts b { color: var(--fg); font-weight: 500; }
+  .counts .u { color: var(--warn); }
+
+  /* ---- Menu chon nhom ---- */
+  .catmenu { position: relative; }
+  .catbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter .15s;
+  }
+  .catbtn:hover { filter: brightness(1.04); }
+  .catbtn .n {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    opacity: .75;
+  }
+  .catbtn::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform .15s;
+  }
+  .catbtn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .catbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .catpanel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+    min-width: 270px;
+    max-width: min(440px, calc(100vw - 32px));
+    max-height: min(60vh, 400px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+    padding: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .catpanel[hidden] { display: none; }
+  .catitem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: none;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .catitem:hover { background: var(--surface-2); }
+  .catitem .n {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .catitem[aria-current="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .catitem[aria-current="true"] .n { color: var(--accent); }
+  .catitem:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  @media (max-width: 440px) {
+    .catpanel { grid-template-columns: 1fr; }
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-block: 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .toolbar label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .toolbar input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+  .linkbtn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--line);
+  }
+  .linkbtn:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+  .themebtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .themebtn::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    background: linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
+  }
+  .themebtn:hover { color: var(--fg); border-color: var(--muted); }
+  .themebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- Thẻ ---- */
+  main { padding-block: 20px 128px; }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta .cat { color: var(--accent); }
+  .meta .pos { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .flag {
+    border-radius: 999px;
+    padding: 2px 8px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    letter-spacing: .04em;
+  }
+  .flag.ok { background: var(--accent-soft); color: var(--accent); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+  }
+  .q {
+    font-size: 21px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .hint {
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .hint kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    background: var(--surface-2);
+  }
+
+  .answer {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+    font-size: 15.5px;
+  }
+  .answer > :first-child { margin-top: 0; }
+  .answer > :last-child { margin-bottom: 0; }
+  .answer p { margin: 0 0 10px; }
+  .answer ul, .answer ol { margin: 0 0 10px; padding-left: 20px; }
+  .answer li { margin-bottom: 6px; }
+  .answer li::marker { color: var(--accent); }
+  .answer code {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    background: var(--surface-2);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .answer pre {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    margin: 0 0 10px;
+  }
+  .answer pre code { background: none; padding: 0; font-size: inherit; }
+  .answer b, .answer strong { font-weight: 600; }
+  .answer .tip {
+    border-left: 3px solid var(--warn);
+    background: var(--warn-soft);
+    padding: 9px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    margin: 0 0 10px;
+  }
+
+  /* ---- Khối ví dụ đời thực & code ---- */
+  .examples {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ex-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .ex-life {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 13px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14.5px;
+  }
+  .ex-life .ex-label { color: var(--accent); }
+  .ex-life p { margin: 0; }
+  .ex-code {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ex-code .ex-label {
+    color: var(--muted);
+    padding: 7px 13px 0;
+    margin-bottom: 2px;
+  }
+  .ex-code pre {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    margin: 0;
+    padding: 6px 13px 11px;
+    font-size: 12.8px;
+    line-height: 1.5;
+  }
+
+  /* ---- Ô trả lời + hộp thoại ---- */
+  .flag.ans { background: var(--surface-2); color: var(--muted); }
+
+  .btn.answer {
+    flex: 0 0 auto;
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--fg);
+  }
+  .btn.answer.done { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(8, 14, 13, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(16px, env(safe-area-inset-left, 0px)) 16px;
+  }
+  .overlay[hidden] { display: none; }
+
+  .dialog {
+    width: 100%;
+    max-width: 620px;
+    max-height: min(86vh, 760px);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    overflow: hidden;
+  }
+  .dialog-head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dialog-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .dialog-q {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .dialog-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  .dialog-body textarea {
+    width: 100%;
+    min-height: 190px;
+    resize: vertical;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 13px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .dialog-body textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .dialog-body textarea[readonly] {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    min-height: 240px;
+  }
+  .dialog-note {
+    margin: 10px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .dialog-foot {
+    display: flex;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .dialog-foot .grow { flex: 1 1 auto; }
+  .dialog-foot .btn { padding: 9px 14px; font-size: 13.5px; }
+
+  /* ---- Thanh thao tác ---- */
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dock-in {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 10px;
+  }
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--fg);
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.nav { flex: 0 0 auto; min-width: 46px; font-family: var(--font-mono); font-weight: 500; }
+  .btn.primary {
+    flex: 1 1 auto;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.mark { flex: 1 1 auto; }
+  .btn.mark.no { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+  .btn.mark.yes { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .btn:focus-visible, .chip:focus-visible, .linkbtn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn[disabled] { opacity: .4; cursor: default; }
+
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 36px 22px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty h2 { margin: 0 0 8px; font-size: 18px; color: var(--fg); }
+
+  @media (max-width: 440px) {
+    .chips { gap: 5px; }
+    .chip { font-size: 12px; padding: 4px 9px; }
+    .chip .n { margin-left: 4px; }
+    .q { font-size: 19px; }
+    .card { padding: 18px; min-height: 220px; }
+    .dock-in { flex-wrap: wrap; }
+    .btn.mark { flex: 1 1 40%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <h1 class="brand">Ôn phỏng vấn IT nhà máy <span>· ERP / MES</span></h1>
+      <div class="counts">
+        <span>Thuộc <b id="cKnown">0</b></span>
+        <span class="u">Chưa <b id="cUnknown">0</b></span>
+        <span>Tổng <b id="cTotal">0</b></span>
+      </div>
+      <button class="themebtn" id="theme" type="button">Giao diện: tự động</button>
+    </div>
+    <div class="toolbar">
+      <div class="catmenu">
+        <button class="catbtn" id="catBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span id="catLabel">Tất cả</span><span class="n" id="catCount">0</span>
+        </button>
+        <div class="catpanel" id="catPanel" role="listbox" aria-label="Chọn nhóm" hidden></div>
+      </div>
+      <label><input type="checkbox" id="onlyUnknown"> Chỉ câu chưa thuộc</label>
+      <label><input type="checkbox" id="autoReveal"> Tự mở đáp án</label>
+      <label><input type="checkbox" id="showExamples" checked> Hiện ví dụ</label>
+      <button class="linkbtn" id="shuffle">Xáo thẻ</button>
+      <button class="linkbtn" id="reset">Xoá đánh dấu</button>
+      <button class="linkbtn" id="exportBtn">Xuất bài làm</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="stage"></div>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <button class="btn nav" id="prev" aria-label="Thẻ trước">←</button>
+    <button class="btn primary" id="flip">Lật thẻ</button>
+    <button class="btn nav" id="next" aria-label="Thẻ sau">→</button>
+  </div>
+  <div class="dock-in" style="padding-top:0">
+    <button class="btn mark no" id="markNo">Chưa thuộc</button>
+    <button class="btn mark yes" id="markYes">Thuộc rồi</button>
+    <button class="btn answer" id="answerBtn" type="button">Trả lời</button>
+  </div>
+</div>
+
+<div class="overlay" id="ansOverlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ansQ">
+    <div class="dialog-head">
+      <div class="dialog-eyebrow" id="ansCat">Nhóm</div>
+      <h2 class="dialog-q" id="ansQ">Câu hỏi</h2>
+    </div>
+    <div class="dialog-body">
+      <textarea id="ansText" placeholder="Gõ câu trả lời của anh bằng lời của mình, như khi nói ra miệng trong buổi phỏng vấn..."></textarea>
+      <p class="dialog-note">Mẹo: trả lời xong hãy lật thẻ để tự đối chiếu. Phím tắt: Ctrl + Enter để lưu, Esc để đóng.</p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" id="ansDelete" type="button">Xoá</button>
+      <span class="grow"></span>
+      <button class="btn" id="ansCancel" type="button">Huỷ</button>
+      <button class="btn primary" id="ansSave" type="button">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="expOverlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="expTitle">
+    <div class="dialog-head">
+      <div class="dialog-eyebrow">Bài làm</div>
+      <h2 class="dialog-q" id="expTitle">Xuất bài làm để chấm</h2>
+    </div>
+    <div class="dialog-body">
+      <textarea id="expText" readonly></textarea>
+      <p class="dialog-note" id="expNote"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" id="expDownload" type="button">Tải file .txt</button>
+      <span class="grow"></span>
+      <button class="btn" id="expClose" type="button">Đóng</button>
+      <button class="btn primary" id="expCopy" type="button">Chép toàn bộ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS = {
+  mes:  "ERP / MES nền tảng",
+  sx:   "Quy trình sản xuất",
+  toy:  "Kể chuyện Toyota",
+  sql:  "SQL / Dữ liệu",
+  code: "Lập trình nền",
+  itg:  "Tích hợp hệ thống",
+  ha:   "Hạ tầng IT nhà máy",
+  jp:   "Làm việc với Nhật",
+  th:   "Tình huống",
+  hoi:  "Câu hỏi ngược",
+  luong:"Đàm phán lương"
+};
+
+const CARDS = [
+/* ================= ERP / MES NỀN TẢNG ================= */
+{id:"mes1", c:"mes", q:"ERP và MES khác nhau thế nào?",
+ a:`<ul><li><b>ERP</b> là tầng <b>kế hoạch & kinh doanh</b>: đơn hàng, mua hàng, tồn kho, giá thành, kế toán, nhân sự. Đơn vị thời gian là <b>ngày / tuần</b>.</li>
+ <li><b>MES</b> là tầng <b>thực thi tại xưởng</b>: lệnh sản xuất xuống từng công đoạn, ghi nhận sản lượng, lỗi, dừng máy, truy xuất lot. Đơn vị thời gian là <b>phút / giây</b>.</li></ul>
+ <p>ERP nói <i>"tháng này cần làm 10.000 cái"</i>. MES nói <i>"công đoạn hàn vừa xong cái thứ 3.412 lúc 14:07, dùng lot thép A-229"</i>.</p>
+ <p>Hai bên nối nhau: ERP đẩy lệnh sản xuất + BOM xuống MES, MES trả sản lượng thực tế + tiêu hao nguyên vật liệu ngược lên ERP để trừ kho và tính giá thành.</p>`,
+ life:`ERP là <b>người quản lý nhà hàng</b> ngồi tính tháng này cần bao nhiêu gạo, đặt hàng ai, lãi bao nhiêu. MES là <b>bếp trưởng</b> đứng trong bếp: món này đang ở bước nào, ai nấu, cháy mất mấy đĩa.`},
+
+{id:"mes2", c:"mes", q:"Mô hình ISA-95 có mấy tầng? Nhớ để làm gì?",
+ a:`<ul><li><b>Level 0</b>: quá trình vật lý (máy móc, băng tải).</li>
+ <li><b>Level 1</b>: cảm biến, cơ cấu chấp hành.</li>
+ <li><b>Level 2</b>: PLC / SCADA / HMI — điều khiển và giám sát theo giây.</li>
+ <li><b>Level 3</b>: <b>MES</b> — điều hành sản xuất, truy xuất, chất lượng.</li>
+ <li><b>Level 4</b>: <b>ERP</b> — kế hoạch kinh doanh.</li></ul>
+ <p>Nhớ để trả lời được câu <i>"dữ liệu này nên nằm ở đâu"</i>. Nhiệt độ lò đọc mỗi giây là Level 2, không nhét vào ERP. Giá thành một lot là Level 4, không tính trong MES.</p>`,
+ life:`Giống quân đội: lính ngoài trận (Level 0-1), chỉ huy đại đội nhìn bản đồ thời gian thực (Level 2-3), bộ tổng tham mưu lên kế hoạch chiến dịch (Level 4). Thông tin đi lên thì gộp dần, lệnh đi xuống thì chi tiết dần.`},
+
+{id:"mes3", c:"mes", q:"MES làm những chức năng gì? (kể được 5-6 cái)",
+ a:`<p>Theo khung MESA, 11 chức năng, nhưng thực tế nhà máy hay dùng nhất:</p>
+ <ul><li><b>Điều độ / dispatching</b>: lệnh nào chạy máy nào, thứ tự nào.</li>
+ <li><b>Thu thập dữ liệu</b>: sản lượng, thời gian, thông số máy — tay hoặc tự động.</li>
+ <li><b>Truy xuất nguồn gốc (genealogy)</b>: sản phẩm này làm từ lot nguyên liệu nào, máy nào, ca nào, ai làm.</li>
+ <li><b>Quản lý chất lượng</b>: kết quả kiểm tra, hàng NG, xử lý tái chế.</li>
+ <li><b>Quản lý dừng máy</b>: Andon, mã lý do dừng, thời gian phản hồi.</li>
+ <li><b>Phân tích hiệu suất</b>: OEE, năng suất theo ca / theo chuyền.</li></ul>`,
+ life:`Hỏi câu này là họ muốn biết anh từng <b>đứng trong xưởng</b> hay chỉ đọc sách. Nên kể kèm ví dụ thật: "ở Toyota em làm phần thu thập dữ liệu và truy xuất bằng barcode theo công đoạn".`},
+
+{id:"mes4", c:"mes", q:"BOM là gì? BOM nhiều cấp xử lý thế nào?",
+ a:`<p><b>BOM (Bill of Materials)</b> = định mức nguyên vật liệu: để làm ra 1 thành phẩm cần những chi tiết nào, số lượng bao nhiêu.</p>
+ <p>BOM thật gần như luôn <b>nhiều cấp</b>: xe → cụm cửa → tay nắm → ốc vít. Trong DB thường lưu dạng <b>cha-con</b> (ParentItem, ChildItem, Qty, Level) rồi duyệt đệ quy.</p>
+ <p>Hai hướng tra cứu phải có:</p>
+ <ul><li><b>Explosion</b> (nổ BOM): từ thành phẩm ra toàn bộ chi tiết cần mua/làm.</li>
+ <li><b>Where-used</b> (tra ngược): chi tiết này đang nằm trong những sản phẩm nào — dùng khi nhà cung cấp báo lỗi một linh kiện.</li></ul>`,
+ life:`BOM là <b>công thức nấu ăn nhiều tầng</b>: phở = nước dùng + bánh phở + thịt; mà nước dùng lại = xương + quế + hồi. Where-used là hỏi ngược: "quế đang nằm trong những món nào của quán?"`,
+ code:`-- Nổ BOM nhiều cấp bằng CTE đệ quy
+WITH bom AS (
+  SELECT ParentItem, ChildItem, Qty, 1 AS Lvl
+  FROM   BomDetail WHERE ParentItem = 'XE-A'
+  UNION ALL
+  SELECT d.ParentItem, d.ChildItem, d.Qty * b.Qty, b.Lvl + 1
+  FROM   BomDetail d JOIN bom b ON d.ParentItem = b.ChildItem
+)
+SELECT ChildItem, SUM(Qty) AS TongCan FROM bom GROUP BY ChildItem;`},
+
+{id:"mes5", c:"mes", q:"MRP chạy như thế nào?",
+ a:`<p><b>MRP (Material Requirements Planning)</b> trả lời: <i>cần mua / làm cái gì, bao nhiêu, khi nào</i>.</p>
+ <p>Ba đầu vào: <b>kế hoạch sản xuất chính (MPS)</b> + <b>BOM</b> + <b>tồn kho hiện có & hàng đang về</b>.</p>
+ <p>Công thức lõi cho từng mã hàng:</p>
+ <p><code>Nhu cầu thuần = Nhu cầu gộp − Tồn kho − Hàng đang về + Tồn an toàn</code></p>
+ <p>Rồi lùi ngày theo <b>lead time</b> để ra ngày phải đặt hàng. <b>MRP II</b> là bản mở rộng, tính thêm năng lực máy và nhân lực.</p>`,
+ life:`Giống anh tính đi chợ cho cả tuần: xem thực đơn (MPS), xem công thức từng món (BOM), mở tủ lạnh xem còn gì (tồn kho), rồi trừ ra mới biết phải mua gì. Lead time là "cá phải đặt trước 2 ngày mới có".`},
+
+{id:"mes6", c:"mes", q:"Truy xuất nguồn gốc (traceability) hai chiều là gì? Vì sao nhà máy Nhật coi trọng?",
+ a:`<ul><li><b>Truy ngược (backward)</b>: cầm 1 sản phẩm → biết nó làm từ lot nguyên liệu nào, máy nào, ca nào, công nhân nào.</li>
+ <li><b>Truy xuôi (forward)</b>: biết lot nguyên liệu lỗi → tìm ra tất cả sản phẩm đã dùng lot đó, đã giao cho ai.</li></ul>
+ <p>Quan trọng vì <b>thu hồi sản phẩm</b>. Không có truy xuất thì nhà cung cấp báo lỗi một lô thép là phải thu hồi cả tháng sản xuất. Có truy xuất thì chỉ thu hồi đúng 300 xe.</p>
+ <p>Về kỹ thuật: cần bảng <b>liên kết lot</b> ghi lại mỗi lần "lot nguyên liệu X được tiêu thụ vào serial Y tại công đoạn Z, lúc nào". Đây là bảng to nhất hệ thống, phải tính chuyện phân vùng và lưu trữ dài hạn (thường 10 năm).</p>`,
+ life:`Giống hộp sữa có hạn dùng và mã lô: khi phát hiện một lô sữa nhiễm khuẩn, siêu thị chỉ gỡ đúng lô đó khỏi kệ chứ không đổ hết kho. Toàn bộ giá trị nằm ở chỗ <b>thu hẹp thiệt hại</b>.`},
+
+{id:"mes7", c:"mes", q:"OEE tính thế nào? Vì sao hay bị hiểu sai?",
+ a:`<p><b>OEE = Khả dụng × Hiệu suất × Chất lượng</b></p>
+ <ul><li><b>Khả dụng</b> = thời gian chạy thực / thời gian kế hoạch (trừ dừng máy).</li>
+ <li><b>Hiệu suất</b> = sản lượng thực / sản lượng lý thuyết trong thời gian chạy đó.</li>
+ <li><b>Chất lượng</b> = hàng đạt / tổng sản lượng.</li></ul>
+ <p>Hay sai ở chỗ <b>định nghĩa mẫu số</b>: tính "thời gian kế hoạch" có trừ nghỉ ăn ca, bảo trì định kỳ, họp đầu ca không? Hai phòng ban tính hai kiểu là ra hai con số OEE khác nhau cho cùng một máy — và đó thường là nguồn gốc của cãi nhau, không phải lỗi phần mềm.</p>
+ <p>Khi làm báo cáo OEE, việc đầu tiên là <b>chốt định nghĩa bằng văn bản với bên sản xuất</b>.</p>`,
+ life:`Giống tính "hiệu suất học tập": ngồi vào bàn mấy tiếng (khả dụng), trong đó thật sự học được bao nhiêu (hiệu suất), học xong nhớ được bao nhiêu (chất lượng). Nhân ba lại mới ra con số thật.`},
+
+{id:"mes8", c:"mes", q:"Lot, batch, serial khác nhau ra sao? Khi nào dùng cái nào?",
+ a:`<ul><li><b>Lot / batch</b>: quản lý theo <b>nhóm</b> — 1.000 con ốc cùng một mẻ, không phân biệt từng con.</li>
+ <li><b>Serial</b>: quản lý theo <b>từng cá thể</b> — mỗi động cơ một số riêng.</li></ul>
+ <p>Chọn theo <b>giá trị và rủi ro</b>: linh kiện rẻ, dùng số lượng lớn → lot. Chi tiết an toàn, đắt, phải bảo hành → serial.</p>
+ <p>Ảnh hưởng trực tiếp tới thiết kế DB: serial làm bảng dữ liệu phình theo số sản phẩm, lot thì gọn hơn nhiều nhưng truy xuất thô hơn. Đổi từ lot sang serial giữa chừng là việc rất tốn kém, nên phải hỏi kỹ ngay từ đầu.</p>`,
+ life:`Lot giống <b>vỉ trứng</b>: biết cả vỉ mua ngày nào, không biết quả nào là quả nào. Serial giống <b>hộ chiếu</b>: mỗi người một số, lần vết được từng người.`},
+
+{id:"mes9", c:"mes", q:"Andon là gì? Hệ thống Andon cần ghi lại những gì?",
+ a:`<p><b>Andon</b> là hệ thống tín hiệu trực quan để công nhân <b>báo bất thường ngay lập tức</b> — kéo dây / bấm nút, đèn và bảng điện sáng lên, tổ trưởng chạy tới. Nếu không xử lý kịp thì chuyền dừng.</p>
+ <p>Về dữ liệu, một sự kiện Andon cần ghi tối thiểu:</p>
+ <ul><li>Vị trí (chuyền, trạm), thời điểm gọi.</li>
+ <li><b>Thời điểm phản hồi</b> (ai tới, lúc nào) → ra chỉ số <i>response time</i>.</li>
+ <li>Thời điểm giải quyết xong → ra <i>downtime</i>.</li>
+ <li><b>Mã lý do</b> (hết vật tư, máy hỏng, lỗi chất lượng, thiếu người...).</li></ul>
+ <p>Giá trị thật không nằm ở cái đèn, mà ở <b>thống kê lý do dừng</b> — để kaizen biết phải sửa chỗ nào trước.</p>`,
+ life:`Giống nút gọi y tá trong bệnh viện. Cái đèn chỉ là phần nhìn thấy; giá trị nằm ở sổ ghi "phòng nào hay gọi, gọi vì gì, bao lâu mới có người tới".`},
+
+{id:"mes10", c:"mes", q:"Jidoka và poka-yoke khác nhau thế nào? Cho ví dụ trong phần mềm.",
+ a:`<ul><li><b>Jidoka</b> (自働化): tự động hoá có trí tuệ con người — máy <b>tự phát hiện bất thường và tự dừng</b>, không sản xuất tiếp hàng lỗi.</li>
+ <li><b>Poka-yoke</b> (ポカヨケ): chống nhầm lẫn — thiết kế sao cho <b>không thể làm sai</b>.</li></ul>
+ <p>Trong phần mềm nhà máy:</p>
+ <ul><li>Poka-yoke: bắt quét mã linh kiện trước khi lắp, sai mã thì màn hình khoá không cho qua công đoạn.</li>
+ <li>Jidoka: phát hiện 3 sản phẩm NG liên tiếp thì hệ thống tự chặn công đoạn và bắn Andon, thay vì để chạy tiếp rồi báo cáo cuối ca.</li></ul>`,
+ life:`Poka-yoke là <b>ổ cắm 3 chấu không cắm ngược được</b>. Jidoka là <b>máy giặt tự dừng khi mất cân bằng</b> chứ không giặt bừa cho xong rồi hỏng.`},
+
+{id:"mes11", c:"mes", q:"Takt time, cycle time, lead time khác nhau chỗ nào?",
+ a:`<ul><li><b>Takt time</b> = thời gian làm việc khả dụng / nhu cầu khách hàng. Là <b>nhịp phải đạt</b>. Ví dụ ca 8 tiếng cần ra 480 cái → takt = 1 phút/cái.</li>
+ <li><b>Cycle time</b> = thời gian <b>thực tế</b> làm xong 1 cái tại một trạm.</li>
+ <li><b>Lead time</b> = tổng thời gian từ lúc nhận đơn đến lúc giao hàng, gồm cả chờ đợi và vận chuyển.</li></ul>
+ <p>Quy tắc: <b>cycle time phải ≤ takt time</b>, nếu không chuyền sẽ không kịp giao hàng. Trạm nào có cycle time lớn nhất chính là <b>nút cổ chai</b>.</p>`,
+ life:`Takt là <b>nhịp trống</b> cả đội phải chèo theo. Cycle là nhịp tay thật của từng người. Lead time là tổng thời gian từ lúc khách gọi món tới lúc món lên bàn — gồm cả thời gian ngồi chờ.`},
+
+{id:"mes12", c:"mes", q:"Kanban và JIT trong hệ thống phần mềm thể hiện ra sao?",
+ a:`<p><b>JIT (Just-In-Time)</b>: chỉ làm / chỉ nhận đúng thứ cần, đúng lượng cần, đúng lúc cần — để tồn kho gần bằng 0.</p>
+ <p><b>Kanban</b> là cơ chế thực thi JIT: thẻ báo <b>"đã dùng hết, bổ sung đi"</b>. Công đoạn sau kéo hàng từ công đoạn trước (hệ <b>pull</b>), chứ không phải công đoạn trước đẩy hàng xuống (push).</p>
+ <p>Phần mềm hoá: quét thẻ kanban ở điểm tiêu thụ → hệ thống sinh yêu cầu bổ sung tới kho hoặc tới nhà cung cấp (e-kanban). Chỉ số cần theo dõi là <b>số vòng quay thẻ</b> và <b>thời gian bổ sung</b>.</p>`,
+ life:`Giống hộp giấy ăn có tờ màu ở gần đáy: rút tới tờ màu là biết phải mua hộp mới. Không ai phải đi đếm kho mỗi ngày.`},
+
+{id:"mes13", c:"mes", q:"Dữ liệu chủ (master data) trong nhà máy gồm những gì? Vì sao hay là nguồn gốc lỗi?",
+ a:`<p>Master data điển hình: <b>mã hàng</b> (part master), <b>BOM</b>, <b>công đoạn / routing</b>, <b>trung tâm làm việc / máy</b>, <b>nhà cung cấp</b>, <b>khách hàng</b>, <b>lịch sản xuất</b> (ca, ngày nghỉ).</p>
+ <p>Hay lỗi vì ba lý do:</p>
+ <ul><li><b>Trùng lặp</b>: cùng một linh kiện tồn tại 2 mã do 2 phòng tạo.</li>
+ <li><b>Không đồng bộ</b>: ERP đổi mã nhưng MES chưa nhận được, lệnh sản xuất treo.</li>
+ <li><b>Sửa tay trực tiếp DB</b> khi gấp, không qua quy trình, sau đó không ai biết vì sao số liệu lệch.</li></ul>
+ <p>Nguyên tắc: mỗi loại master data phải có <b>đúng một hệ thống làm chủ</b>, các hệ thống khác chỉ đọc bản sao.</p>`,
+ life:`Giống danh bạ gia đình: nếu bố, mẹ, con mỗi người giữ một quyển và ai cũng sửa, thì chẳng bao giờ biết số điện thoại nào là đúng. Phải chọn một quyển làm gốc.`},
+
+{id:"mes14", c:"mes", q:"Công ty mua ERP đóng gói thì phần việc của IT nội bộ là gì?",
+ a:`<p>Thường chia 4 phần, nên hỏi rõ phần nào là của mình:</p>
+ <ul><li><b>Cấu hình (config)</b>: bật/tắt chức năng, dựng master data, phân quyền — không code.</li>
+ <li><b>Customize</b>: sửa/mở rộng trong khuôn khổ hệ thống cho phép (form, report, trường thêm).</li>
+ <li><b>Vệ tinh (bolt-on)</b>: viết ứng dụng riêng chạy cạnh ERP, nối qua DB hoặc API — đây là phần dev thật sự nhiều nhất.</li>
+ <li><b>Vận hành & hỗ trợ</b>: xử lý sự cố, đào tạo người dùng, kiểm soát truy cập.</li></ul>
+ <p>Câu quan trọng phải hỏi: <b>"phần customize có được phép không, hay hệ thống do công ty mẹ bên Nhật khoá?"</b> — vì nó quyết định công việc của anh là viết code hay là làm cầu nối.</p>`,
+ life:`Giống thuê chung cư: sơn lại tường thì được (config), đục tường xây thêm phòng thì phải xin ban quản lý (customize), còn dựng cái chòi riêng ngoài ban công thì tự do (bolt-on).`},
+
+{id:"mes15", c:"mes", q:"Vì sao hệ thống sản xuất không được phép dừng, và điều đó ảnh hưởng gì tới cách anh viết code?",
+ a:`<p>Chuyền dừng 1 phút là mất sản lượng thật và không bù lại được. Nhà máy 2-3 ca thì cửa sổ bảo trì rất hẹp, có khi chỉ Chủ nhật.</p>
+ <p>Hệ quả lên cách làm:</p>
+ <ul><li>Triển khai phải <b>có đường lui</b> — luôn chuẩn bị sẵn kịch bản rollback trước khi deploy.</li>
+ <li>Đổi cấu trúc DB phải <b>tương thích ngược</b>: thêm cột nullable trước, đổ dữ liệu sau, bỏ cột cũ ở lần sau — không làm một phát.</li>
+ <li>Màn hình ngoài xưởng phải <b>chịu được mất mạng</b>: ghi tạm tại chỗ rồi gửi lại, thay vì báo lỗi và chặn công nhân.</li>
+ <li>Mọi job chạy nền phải <b>chạy lại được mà không nhân đôi dữ liệu</b> (idempotent).</li></ul>`,
+ life:`Giống sửa đường ray khi tàu vẫn chạy: không được chặn ray, chỉ được làm từng đoạn, và luôn phải có phương án trả lại nguyên trạng trong vài phút.`},
+
+{id:"mes16", c:"mes", q:"Nếu hệ thống MES mất kết nối với ERP vài tiếng thì xử lý thế nào?",
+ a:`<p>Nguyên tắc: <b>xưởng không được dừng chỉ vì văn phòng mất mạng</b>.</p>
+ <ul><li>MES phải <b>chạy độc lập</b> được một khoảng, dùng dữ liệu chủ đã đồng bộ sẵn tại chỗ.</li>
+ <li>Mọi giao dịch cần gửi lên ERP thì <b>xếp hàng đợi</b> (queue / bảng trung gian), có trạng thái và số lần thử lại.</li>
+ <li>Khi nối lại thì gửi <b>theo đúng thứ tự</b>, và mỗi bản ghi có khoá duy nhất để ERP không nhận trùng.</li>
+ <li>Phải có <b>màn hình theo dõi hàng đợi</b> để IT nhìn thấy tồn đọng, chứ không để lặng lẽ mất dữ liệu.</li></ul>
+ <p>Đây cũng là câu để khoe kinh nghiệm thật: anh đã làm tích hợp có hàng đợi, có retry, có bảng lịch sử.</p>`,
+ life:`Giống quán ăn mất máy tính tiền: vẫn bán, vẫn ghi phiếu giấy, máy chạy lại thì nhập bù — nhưng phải đánh số phiếu để không nhập hai lần.`},
+
+/* ================= QUY TRÌNH SẢN XUẤT ================= */
+{id:"sx1", c:"sx", q:"Một lệnh sản xuất đi qua những trạng thái nào?",
+ a:`<p>Khung chung hay gặp:</p>
+ <p><code>Tạo → Duyệt/Phát hành → Cấp vật tư → Đang chạy → Tạm dừng → Hoàn thành → Đóng</code></p>
+ <ul><li><b>Phát hành</b> mới là mốc xưởng được phép làm; trước đó chỉ là kế hoạch.</li>
+ <li><b>Hoàn thành</b> ≠ <b>Đóng</b>: hoàn thành là làm xong sản lượng, đóng là chốt tiêu hao và giá thành, không sửa được nữa.</li></ul>
+ <p>Hỏi ngược rất ăn điểm: <i>"bên mình có cho phép báo sản lượng vượt lệnh không, và lệnh đã đóng rồi phát hiện sai thì sửa bằng cách nào?"</i> — người làm thật mới hỏi câu đó.</p>`,
+ life:`Giống đơn hàng shipper: đặt → shop xác nhận → lấy hàng → đang giao → giao xong → đối soát tiền. Giao xong rồi mà đối soát sai thì phải có nghiệp vụ điều chỉnh riêng.`},
+
+{id:"sx2", c:"sx", q:"\"Ngày sản xuất\" khác \"ngày lịch\" thế nào? Bẫy ở đâu?",
+ a:`<p>Nhà máy chạy ca đêm thì ca bắt đầu 22:00 hôm trước và kết thúc 06:00 hôm sau, nhưng <b>toàn bộ sản lượng của ca đó được tính vào một ngày sản xuất duy nhất</b> — thường là ngày bắt đầu ca.</p>
+ <p>Bẫy kinh điển: báo cáo nhóm theo <code>CAST(thoi_gian AS DATE)</code> → sản lượng ca đêm bị cắt đôi, số liệu lệch, bên sản xuất không tin hệ thống nữa.</p>
+ <p>Cách đúng: có <b>bảng lịch ca</b> định nghĩa mốc bắt đầu/kết thúc, mọi bản ghi được gắn sẵn <code>NgaySanXuat</code> và <code>MaCa</code> <b>ngay lúc ghi</b>, báo cáo chỉ nhóm theo cột đó.</p>`,
+ life:`Giống dân chạy đêm tính "hôm nay" là từ lúc ngủ dậy tới lúc đi ngủ, chứ không phải tới 0h. Nếu kế toán tính theo đồng hồ còn họ tính theo ca thì hai bên không bao giờ khớp sổ.`,
+ code:`-- SAI: ca đêm bị tách làm hai ngày
+SELECT CAST(ScanTime AS DATE) AS Ngay, COUNT(*) FROM ScanLog GROUP BY CAST(ScanTime AS DATE);
+
+-- ĐÚNG: gắn sẵn ngày sản xuất khi ghi, báo cáo nhóm theo cột đó
+SELECT ProdDate, ShiftCd, COUNT(*) FROM ScanLog GROUP BY ProdDate, ShiftCd;`},
+
+{id:"sx3", c:"sx", q:"Hàng NG xử lý thế nào trong hệ thống?",
+ a:`<p>Luồng tối thiểu: <b>phát hiện → ghi nhận lỗi (mã lỗi, công đoạn, số lượng) → quyết định xử lý → cập nhật tồn và sản lượng</b>.</p>
+ <p>Quyết định xử lý thường có 4 nhánh, mỗi nhánh ảnh hưởng dữ liệu khác nhau:</p>
+ <ul><li><b>Sửa lại (rework)</b>: quay về công đoạn trước, tốn thêm giờ công — phải ghi để không tính nhầm năng suất.</li>
+ <li><b>Hạ cấp</b>: bán làm hàng loại 2.</li>
+ <li><b>Huỷ (scrap)</b>: trừ tồn, tính vào tỉ lệ phế.</li>
+ <li><b>Chấp nhận có điều kiện</b>: cần duyệt của chất lượng, phải lưu ai duyệt.</li></ul>
+ <p>Điểm hay bị bỏ sót: <b>sản phẩm sửa lại đi qua công đoạn hai lần</b> — nếu đếm đơn thuần số lần quét thì sản lượng bị thổi phồng.</p>`,
+ life:`Giống bài kiểm tra bị điểm kém: có thể cho làm lại, cho nợ, hay huỷ luôn — nhưng sổ điểm phải ghi rõ là lần làm lại, chứ không cộng thành hai bài.`},
+
+{id:"sx4", c:"sx", q:"WIP là gì? Vì sao số WIP trên hệ thống hay lệch với thực tế?",
+ a:`<p><b>WIP (Work In Process)</b> = hàng đang dở dang giữa các công đoạn, đã xuất khỏi kho nguyên liệu nhưng chưa thành thành phẩm.</p>
+ <p>Lệch vì:</p>
+ <ul><li>Công nhân <b>quên quét</b> hoặc quét gộp cuối ca.</li>
+ <li>Hàng NG bị lấy ra khỏi chuyền mà không khai báo.</li>
+ <li>Quét trùng khi mạng chậm, bấm lại nhiều lần.</li>
+ <li>Hàng mẫu, hàng thử nghiệm lấy ra không qua hệ thống.</li></ul>
+ <p>Giải pháp không phải là mắng người dùng, mà là: <b>chốt kiểm kê định kỳ</b>, <b>cảnh báo bản ghi bất thường</b> (quét 2 lần trong 5 giây, quét sai thứ tự công đoạn), và làm màn hình quét nhanh đến mức không ai muốn né.</p>`,
+ life:`Giống đồ đang giặt dở: không còn trong tủ quần áo, cũng chưa phơi xong. Nếu người nhà tiện tay lấy ra một cái mà không nói, đếm kiểu gì cũng lệch.`},
+
+{id:"sx5", c:"sx", q:"Tại sao thứ tự công đoạn (routing) phải kiểm soát chặt?",
+ a:`<p>Routing là <b>đường đi bắt buộc</b> của sản phẩm qua các công đoạn. Nếu hệ thống cho quét lung tung thì:</p>
+ <ul><li>Sản phẩm bỏ qua công đoạn kiểm tra vẫn ra thành phẩm — rủi ro chất lượng thật.</li>
+ <li>Truy xuất sai, vì thiếu mắt xích.</li>
+ <li>Thống kê năng suất công đoạn vô nghĩa.</li></ul>
+ <p>Cách làm: mỗi lần quét, hệ thống kiểm tra <b>công đoạn trước đã hoàn thành chưa</b>; chưa thì chặn và hiện thông báo rõ ràng (đang thiếu bước nào). Trường hợp đặc biệt được phép bỏ qua thì phải có <b>quyền riêng + ghi log ai cho phép</b>, chứ không mở cho tất cả.</p>`,
+ life:`Giống thủ tục hành chính: thiếu dấu ở cửa số 2 thì cửa số 3 không nhận. Khó chịu nhưng chính nó giữ cho hồ sơ không bị rỗng ruột.`},
+
+{id:"sx6", c:"sx", q:"Kaizen và 5S là gì? Người làm IT liên quan ra sao?",
+ a:`<p><b>5S</b>: Sàng lọc – Sắp xếp – Sạch sẽ – Săn sóc – Sẵn sàng. <b>Kaizen</b>: cải tiến liên tục, từng chút một, do chính người làm đề xuất.</p>
+ <p>IT dính vào ở chỗ: gần như mọi kaizen đều cần <b>số liệu để chứng minh có cải thiện</b>. Trước kaizen bao nhiêu phút, sau bao nhiêu phút — mà số đó lấy từ hệ thống của anh.</p>
+ <p>Nên khi phỏng vấn, trả lời theo hướng: <i>"em coi việc cung cấp số liệu đúng và kịp thời cho hoạt động kaizen là một phần công việc, không chỉ là làm xong chức năng"</i>. Người Nhật rất thích cách nghĩ này.</p>`,
+ life:`5S áp dụng được cả cho code: xoá cái không dùng, đặt tên chỗ nào ra chỗ đó, dọn cảnh báo build, duy trì thành thói quen.`},
+
+{id:"sx7", c:"sx", q:"Dừng máy có kế hoạch và không kế hoạch khác nhau thế nào trong tính toán?",
+ a:`<ul><li><b>Có kế hoạch</b>: bảo trì định kỳ, đổi khuôn, họp đầu ca, nghỉ ăn ca. Thường <b>trừ khỏi thời gian kế hoạch</b>, không tính vào OEE.</li>
+ <li><b>Không kế hoạch</b>: máy hỏng, hết vật tư, lỗi chất lượng. Tính vào <b>mất khả dụng</b>, làm tụt OEE.</li></ul>
+ <p>Vì ranh giới này quyết định con số báo cáo lên lãnh đạo, nên nó <b>rất nhạy cảm về chính trị nội bộ</b>. Người làm hệ thống phải giữ nguyên tắc: phân loại nằm ở <b>bảng mã lý do dừng</b> do bên sản xuất và quản lý chốt, IT không tự ý quyết định, và mọi thay đổi phải lưu vết.</p>`,
+ life:`Giống đi làm muộn: tắc đường do thi công báo trước thì khác với ngủ quên. Ai được xếp vào loại nào thì người đó nhẹ gánh — nên phải có quy định chung chứ không để từng người tự khai.`},
+
+{id:"sx8", c:"sx", q:"Khi chuyền thay đổi sản phẩm (changeover) thì hệ thống cần gì?",
+ a:`<p>Changeover / đổi khuôn là lúc dễ sai nhất trong ca. Hệ thống cần hỗ trợ:</p>
+ <ul><li><b>Chốt lệnh cũ</b> trước khi mở lệnh mới, đối chiếu sản lượng và vật tư còn dư.</li>
+ <li><b>Kiểm tra cấu hình</b>: đúng khuôn, đúng chương trình máy, đúng BOM phiên bản nào.</li>
+ <li><b>Đo thời gian changeover</b> — đây là chỉ số cải tiến quan trọng (SMED).</li>
+ <li>Chặn quét sản phẩm mới khi chưa hoàn tất chuyển đổi, tránh dữ liệu lẫn giữa hai lệnh.</li></ul>`,
+ life:`Giống rạp chiếu phim đổi suất: phải dọn hết khán giả suất cũ, đổi bảng, kiểm tra đúng phim rồi mới cho vào — làm tắt là lẫn vé ngay.`},
+
+{id:"sx9", c:"sx", q:"Nhà máy quản lý tồn kho theo FIFO thì phần mềm phải làm gì?",
+ a:`<p><b>FIFO</b> = lot nhập trước phải dùng trước, tránh hàng quá hạn và giảm rủi ro chất lượng.</p>
+ <p>Phần mềm hỗ trợ bằng cách:</p>
+ <ul><li>Khi cấp vật tư, <b>gợi ý sẵn lot cũ nhất</b> thay vì để công nhân tự chọn.</li>
+ <li><b>Cảnh báo</b> khi quét lot mới trong khi còn lot cũ chưa dùng hết.</li>
+ <li>Báo cáo <b>hàng tồn lâu</b> và <b>sắp hết hạn</b> gửi định kỳ.</li></ul>
+ <p>Lưu ý thực tế: nếu chặn cứng không cho dùng lot mới, chuyền sẽ dừng khi lot cũ bị kẹt ở đâu đó. Thường làm <b>cảnh báo + yêu cầu lý do</b>, chứ không chặn tuyệt đối.</p>`,
+ life:`Giống xếp sữa trong siêu thị: hộp cũ đẩy ra trước. Nhưng nếu khoá kệ không cho lấy hộp mới thì khách bỏ đi — nên nhắc là chính, cấm là phụ.`},
+
+{id:"sx10", c:"sx", q:"Nếu bên sản xuất bảo \"số liệu hệ thống sai\" thì anh làm gì đầu tiên?",
+ a:`<p>Thứ tự nên làm, và nên nói đúng thứ tự này khi phỏng vấn:</p>
+ <ol><li><b>Hỏi một ví dụ cụ thể</b>: mã sản phẩm nào, ca nào, màn hình nào, số hệ thống bao nhiêu, số thật bao nhiêu. Không nhận phản ánh chung chung.</li>
+ <li><b>Đối chiếu dữ liệu thô</b> (log quét) với con số trên báo cáo — xác định lệch ở khâu nhập, khâu tính, hay khâu hiển thị.</li>
+ <li><b>Kiểm tra định nghĩa</b> trước khi kiểm tra code: rất nhiều vụ "sai số liệu" thực ra là hai bên hiểu khác nhau về ca, về hàng rework, về hàng mẫu.</li>
+ <li>Báo lại nguyên nhân bằng <b>con số, không bằng cảm tính</b>, và chốt lại định nghĩa bằng văn bản nếu đó là gốc rễ.</li></ol>`,
+ life:`Đây là câu người Nhật rất hay hỏi để xem anh có <b>genchi genbutsu</b> — ra tận nơi xem thật — hay chỉ ngồi đoán trên bàn phím. Kể được một lần anh xuống chuyền xem công nhân quét thế nào là ăn điểm lớn.`},
+/* ================= KỂ CHUYỆN TOYOTA ================= */
+{id:"toy1", c:"toy", q:"Giới thiệu bản thân trong 2 phút (bản dành riêng cho nhà máy)",
+ a:`<p>Khung 4 nhịp, nói chậm, không liệt kê công nghệ:</p>
+ <ol><li><b>Hiện tại</b>: "Em là Phạm Quang Trung, lập trình viên .NET, tổng cộng gần 9 năm. Hiện em đang làm dự án cho khách Nhật tại CMC Global."</li>
+ <li><b>Gốc rễ hợp với vị trí này</b>: "Nhưng phần lớn sự nghiệp của em, hơn 6 năm, là ở Toyota Motor Việt Nam, làm đúng mảng hệ thống sản xuất."</li>
+ <li><b>Chứng minh bằng tên hệ thống</b>: "Em đã tham gia hệ thống Andon, hệ thống quản lý sản xuất MMS, TOPSS và hệ thống barcode."</li>
+ <li><b>Nối vào vị trí đang ứng tuyển</b>: "Nên khi đọc mô tả công việc ERP/MES bên mình, em thấy đây là môi trường em hiểu sẵn chứ không phải học lại từ đầu."</li></ol>
+ <p>🔴 Không mở đầu bằng "em tốt nghiệp trường..." — với 9 năm kinh nghiệm thì bằng cấp là phần cuối, không phải phần đầu.</p>`,
+ life:`Mục tiêu của 2 phút này chỉ là để người nghe nghĩ <b>"à, người này ở trong ngành rồi"</b>. Mọi thứ khác để các câu sau nói.`},
+
+{id:"toy2", c:"toy", q:"Dự án nào anh tâm đắc nhất? (câu chắc chắn gặp)",
+ a:`<p>Nên chọn <b>MMS</b>, vì đây là dự án anh cầm trọn từ đầu tới cuối, team 15 người, kéo dài 3 năm — đủ dài để có mọi tình tiết hay.</p>
+ <p>Khung STAR:</p>
+ <ul><li><b>Bối cảnh</b>: hệ thống quản lý sản xuất tại Toyota, phục vụ bộ phận nào, bao nhiêu người dùng.</li>
+ <li><b>Vai trò</b>: "em phụ trách toàn bộ dự án, team 15 người, từ phân tích yêu cầu với người dùng cho tới triển khai và vận hành."</li>
+ <li><b>Việc khó nhất</b>: chọn <b>một</b> việc kỹ thuật cụ thể và kể sâu.</li>
+ <li><b>Kết quả</b>: nói bằng con số nếu nhớ được.</li></ul>
+ <p>🔴 Em không biết chi tiết bên trong MMS nên không viết hộ phần "việc khó nhất" — anh chọn sẵn <b>một</b> sự cố thật và tập kể trong 90 giây. Đây là thẻ anh phải tự điền, đừng để tới lúc phỏng vấn mới nghĩ.</p>`,
+ life:`Kể một chuyện sâu luôn thắng kể năm chuyện nông. Người phỏng vấn chỉ nhớ được một chuyện thôi.`},
+
+{id:"toy3", c:"toy", q:"Anh đã làm hệ thống Andon — kể xem nó giải quyết vấn đề gì?",
+ a:`<p>Hướng trả lời (anh điền chi tiết thật vào):</p>
+ <ul><li><b>Trước khi có hệ thống</b>: công nhân báo bất thường bằng cách nào, mất bao lâu mới có người tới, ai ghi sổ.</li>
+ <li><b>Hệ thống làm gì</b>: ghi nhận thời điểm gọi – phản hồi – xử lý xong, phân loại lý do dừng, hiển thị bảng điện / màn hình tại chuyền.</li>
+ <li><b>Giá trị</b>: thống kê được lý do dừng nhiều nhất để bên sản xuất kaizen, và đo được thời gian phản hồi của tổ trưởng.</li></ul>
+ <p>Nếu người phỏng vấn là chuyên gia Nhật, họ sẽ hỏi tiếp về <b>mã lý do dừng</b> và <b>cách đo response time</b> — đó là phần họ quan tâm nhất, hơn cả phần kỹ thuật.</p>`,
+ life:`Andon là từ người Nhật rất thân thuộc. Chỉ cần anh nói đúng tinh thần "dừng chuyền để sửa tận gốc còn hơn chạy tiếp ra hàng lỗi" là họ gật đầu ngay.`},
+
+{id:"toy4", c:"toy", q:"Hệ thống barcode anh làm — quét ở đâu, giải quyết gì?",
+ a:`<p>Khung kể:</p>
+ <ul><li><b>Quét ở công đoạn nào</b>, quét cái gì (mã sản phẩm, mã lot nguyên liệu, mã thùng, mã nhân viên).</li>
+ <li><b>Thiết bị</b>: súng quét cầm tay hay cố định, nối kiểu keyboard-wedge hay qua ứng dụng, máy in nhãn loại nào.</li>
+ <li><b>Ràng buộc nghiệp vụ</b>: chặn quét sai thứ tự công đoạn, chặn quét trùng, xử lý khi mạng rớt.</li>
+ <li><b>Giá trị</b>: truy xuất được sản phẩm → lot nguyên liệu, và bỏ được sổ ghi tay.</li></ul>
+ <p>Đây là thẻ <b>mạnh nhất</b> của anh cho vị trí này, vì gần như mọi nhà máy đều có bài toán quét mã và ai cũng gặp đúng những vấn đề đó.</p>`,
+ life:`Chi tiết nhỏ mà cực ăn điểm: kể một lỗi thực tế như "công nhân đeo găng tay bấm nhầm hai lần nên sinh bản ghi trùng, bọn em chặn bằng khoảng cách thời gian tối thiểu giữa hai lần quét".`},
+
+{id:"toy5", c:"toy", q:"Anh có kinh nghiệm quản lý không? Quản lý mấy người?",
+ a:`<p>Trả lời đúng sự thật, theo thứ tự mạnh dần:</p>
+ <ul><li><b>MMS (2022–2024)</b>: phụ trách trọn dự án, team <b>15</b> người, suốt 3 năm.</li>
+ <li><b>TOPSS (2024–2025)</b>: team <b>20</b> người, em dẫn dắt giai đoạn đầu rồi bàn giao lại.</li>
+ <li><b>BTS (2020–2022)</b>: team <b>10</b> người, cũng dẫn giai đoạn đầu rồi bàn giao.</li></ul>
+ <p>Về lý do bàn giao, nói thẳng và nói theo hướng tích cực: <i>"vì em ôm song song 2-3 dự án, nên sau khi dựng xong nền móng và quy trình thì em bàn giao để tập trung cho dự án đang cần hơn."</i></p>
+ <p>Tổng thời gian ở vai trò dẫn dắt khoảng <b>3 năm</b>.</p>`,
+ life:`Đừng nói "em chỉ lead 3-4 tháng" bằng giọng xin lỗi. Người bàn giao được là người đã dựng xong hệ thống chạy mà không cần mình — ở nhà máy đó là điểm cộng, không phải điểm trừ.`},
+
+{id:"toy6", c:"toy", q:"Vì sao anh rời Toyota? Và vì sao giờ lại muốn về nhà máy?",
+ a:`<p>Câu này chắc chắn bị hỏi, và câu trả lời phải <b>nhất quán</b>, không được mâu thuẫn.</p>
+ <p>Hướng an toàn và thật: <i>"Sau hơn 6 năm ở Toyota em muốn thử môi trường làm sản phẩm cho khách Nhật ở công ty phần mềm, để nâng phần kỹ thuật. Em đã làm được điều đó. Nhưng làm rồi em nhận ra thế mạnh và hứng thú của em nằm ở hệ thống sản xuất, nơi em nhìn thấy kết quả ngay ngoài xưởng. Vị trí bên mình đúng chỗ đó, lại gần nhà nên em gắn bó lâu dài được."</i></p>
+ <p>🔴 Không nói xấu công ty cũ. Không nói "vì thị trường IT khó". Lý do phải là <b>hướng về phía trước</b>, không phải chạy trốn.</p>`,
+ life:`Người Nhật nghe câu "em muốn gắn bó lâu dài, nhà em gần đây" nặng ký hơn nhiều so với công ty Việt — vì họ sợ nhất là tuyển xong nhân viên nhảy việc sau một năm.`},
+
+{id:"toy7", c:"toy", q:"Điểm yếu lớn nhất của anh là gì?",
+ a:`<p>Công thức: một điểm yếu <b>thật</b> + <b>hậu quả cụ thể đã từng xảy ra</b> + <b>cách anh đang xử lý</b>. Không dùng mấy câu giả vờ kiểu "em quá cầu toàn".</p>
+ <p>Gợi ý dùng được cho anh: <i>"Có giai đoạn em nhận song song 2-3 dự án vì ngại từ chối. Kết quả là có dự án em phải bàn giao vai trò dẫn dắt sớm hơn dự định. Sau đó em rút kinh nghiệm: trước khi nhận thêm việc, em luôn hỏi rõ mức độ ưu tiên và nói trước phần nào sẽ chậm lại."</i></p>
+ <p>Điểm yếu này an toàn vì nó <b>đã có thật trong CV</b> — nếu anh giấu, họ hỏi vào lại thành lúng túng.</p>`,
+ life:`Biến điểm yếu đã lộ sẵn trong hồ sơ thành câu trả lời chủ động là cách tốt nhất để nó không bị dùng làm đòn.`},
+
+{id:"toy8", c:"toy", q:"Anh biết tiếng Nhật không?",
+ a:`<p>Trả lời thật, nhưng <b>kèm cách anh vẫn làm được việc</b>:</p>
+ <p><i>"Em không có chứng chỉ tiếng Nhật. Nhưng em đã làm với khách Nhật và tài liệu tiếng Nhật nhiều năm — hiện tại em vẫn đọc và xử lý tài liệu đặc tả tiếng Nhật hằng ngày, có hỗ trợ của công cụ dịch. Em quen với cách người Nhật viết tài liệu và cách họ trao đổi yêu cầu. Nếu công ty cần, em sẵn sàng học thêm."</i></p>
+ <p>🔴 Không nói quá thành "em giao tiếp được tiếng Nhật" — vào làm là lộ ngay trong tuần đầu, và với người Nhật thì mất tín nhiệm là mất tất cả.</p>`,
+ life:`Thứ họ thật sự cần không phải N2, mà là người <b>không hoảng khi thấy tài liệu tiếng Nhật</b>. Anh đang làm việc đó mỗi ngày, cứ nói đúng như vậy.`},
+
+{id:"toy9", c:"toy", q:"Anh làm được những công nghệ gì? (khi chưa biết stack của họ)",
+ a:`<p>Trả lời theo <b>lớp</b>, không theo tên sản phẩm, để không trượt khỏi stack của họ:</p>
+ <ul><li><b>Nền</b>: C# / .NET, từ .NET Framework tới .NET Core — gần 9 năm.</li>
+ <li><b>Dữ liệu</b>: SQL Server, MySQL, viết stored procedure, tối ưu truy vấn, xử lý dữ liệu lớn.</li>
+ <li><b>Giao diện</b>: Angular, JavaScript, và các màn hình web nội bộ.</li>
+ <li><b>Tích hợp</b>: API, file, hàng đợi — nối giữa các hệ thống.</li></ul>
+ <p>Rồi chủ động mở đường: <i>"Bên mình đang dùng nền tảng nào ạ? Nếu khác với .NET thì em vẫn tiếp cận được, vì phần khó nhất ở hệ thống sản xuất không phải ngôn ngữ mà là hiểu nghiệp vụ xưởng."</i></p>`,
+ life:`Câu cuối vừa là tự tin, vừa là cách hợp lý nhất để <b>moi ra stack</b> mà HR không trả lời được.`},
+
+{id:"toy10", c:"toy", q:"Mục tiêu 3-5 năm tới của anh là gì?",
+ a:`<p>Với nhà máy, câu trả lời tốt là <b>chiều sâu + gắn bó</b>, không phải "lên quản lý" hay "làm chủ công nghệ mới".</p>
+ <p><i>"Em muốn trở thành người nắm trọn hệ thống sản xuất của nhà máy — không chỉ sửa lỗi mà còn đề xuất được cải tiến. 3 năm tới em muốn hiểu hệ thống bên mình đủ sâu để khi sản xuất có vấn đề, em là người đưa ra phương án chứ không chỉ chờ yêu cầu. Nếu có cơ hội đào tạo bên Nhật thì em rất muốn tham gia."</i></p>
+ <p>Câu cuối nhắc lại quyền lợi họ ghi trong JD — cho thấy anh đọc kỹ và thật sự quan tâm.</p>`,
+ life:`Ở nhà máy, người ta tuyển người <b>ở lại</b>, không tuyển người giỏi nhất. Mọi câu trả lời nên có mùi "lâu dài".`},
+
+/* ================= SQL / DỮ LIỆU ================= */
+{id:"sql1", c:"sql", q:"Index hoạt động thế nào? Khi nào index lại làm chậm?",
+ a:`<p>Index là cấu trúc tra cứu (thường B-tree) giúp tìm dòng mà không quét cả bảng.</p>
+ <p>Làm <b>chậm</b> khi:</p>
+ <ul><li>Bảng ghi nhiều (bảng log quét ở xưởng): mỗi INSERT phải cập nhật mọi index.</li>
+ <li>Index trên cột <b>độ chọn lọc thấp</b> (cột trạng thái chỉ có 3 giá trị) — tối ưu hoá thường bỏ qua.</li>
+ <li>Quá nhiều index trùng lặp, chiếm bộ nhớ và làm bộ tối ưu chọn nhầm.</li>
+ <li>Viết điều kiện làm <b>mất tác dụng index</b>: bọc hàm quanh cột, ép kiểu ngầm, dùng <code>LIKE '%abc'</code>.</li></ul>`,
+ life:`Index là mục lục sách. Sách tra cứu thì mục lục càng chi tiết càng tốt. Nhưng nếu mỗi ngày anh viết thêm 500 trang thì cập nhật mục lục còn mệt hơn đọc.`,
+ code:`-- Mất index vì bọc hàm quanh cột
+WHERE CONVERT(date, ScanTime) = '2026-12-11'
+
+-- Giữ được index: so sánh theo khoảng
+WHERE ScanTime >= '2026-12-11' AND ScanTime < '2026-12-12'`},
+
+{id:"sql2", c:"sql", q:"Bảng log quét của nhà máy mỗi ngày vài trăm nghìn dòng — xử lý thế nào để báo cáo không chậm dần?",
+ a:`<p>Bốn hướng, nên kể đủ cả bốn:</p>
+ <ul><li><b>Tách nóng/lạnh</b>: dữ liệu gần đây để ở bảng chính, dữ liệu cũ chuyển sang bảng lưu trữ. Báo cáo hằng ngày chỉ chạm bảng nóng.</li>
+ <li><b>Phân vùng theo ngày/tháng</b>, để truy vấn theo khoảng thời gian chỉ đọc đúng vùng cần.</li>
+ <li><b>Bảng tổng hợp sẵn</b>: sản lượng theo ca/chuyền được cộng sẵn bằng job chạy đêm, báo cáo đọc bảng tổng hợp thay vì cộng lại từ dữ liệu thô.</li>
+ <li><b>Chính sách lưu trữ</b>: chốt với nghiệp vụ là giữ online bao lâu (thường 1-2 năm), còn lại lưu trữ offline nhưng vẫn truy xuất được khi cần — truy xuất nguồn gốc thường yêu cầu giữ tới 10 năm.</li></ul>`,
+ life:`Giống sổ sách công ty: sổ năm nay để trên bàn, năm ngoái cất tủ, 10 năm trước gửi kho lưu trữ. Không ai để cả 10 năm sổ trên mặt bàn rồi than tìm lâu.`},
+
+{id:"sql3", c:"sql", q:"Transaction và mức cô lập — giải thích ngắn gọn",
+ a:`<p>Transaction đảm bảo <b>ACID</b>: hoặc tất cả cùng thành công, hoặc không gì cả.</p>
+ <p>Các mức cô lập, từ lỏng tới chặt:</p>
+ <ul><li><b>Read Uncommitted</b>: đọc được cả dữ liệu chưa commit (dirty read). Nhanh nhưng số liệu có thể sai.</li>
+ <li><b>Read Committed</b>: mặc định, chỉ đọc dữ liệu đã commit.</li>
+ <li><b>Repeatable Read</b>: đọc lại trong cùng transaction vẫn ra kết quả cũ.</li>
+ <li><b>Serializable</b>: chặt nhất, như chạy tuần tự — nhưng dễ khoá nhau.</li></ul>
+ <p>Thực tế nhà máy: báo cáo thống kê có thể chấp nhận mức lỏng để không khoá bảng ghi của chuyền; còn nghiệp vụ trừ kho, cấp số thì phải chặt.</p>`,
+ life:`Giống rút tiền ATM: trừ tiền trong tài khoản và nhả tiền ra phải cùng thành công. Nửa vời là mất tiền thật.`},
+
+{id:"sql4", c:"sql", q:"Deadlock là gì? Tránh bằng cách nào?",
+ a:`<p>Hai giao dịch giữ khoá của nhau và cùng chờ → DB phải chọn một bên làm nạn nhân và huỷ.</p>
+ <p>Cách giảm:</p>
+ <ul><li><b>Truy cập các bảng theo cùng một thứ tự</b> ở mọi đoạn code — đây là nguyên nhân số một.</li>
+ <li><b>Giữ transaction ngắn</b>: không gọi API, không đọc file, không chờ người dùng bấm nút khi đang mở transaction.</li>
+ <li>Index hợp lý để khoá ít dòng hơn thay vì khoá cả dải.</li>
+ <li>Bắt lỗi deadlock và <b>thử lại</b> — vì không thể loại bỏ 100%.</li></ul>`,
+ life:`Hai người ở hành lang hẹp, ai cũng nhường sang cùng một bên nên cứ chắn nhau. Quy ước "luôn tránh về bên phải" giải quyết xong — đó chính là "cùng thứ tự truy cập".`},
+
+{id:"sql5", c:"sql", q:"Một truy vấn chạy chậm — anh chẩn đoán theo trình tự nào?",
+ a:`<ol><li>Xem <b>kế hoạch thực thi</b>: có table scan không, có key lookup nhiều không, ước lượng số dòng có lệch thực tế không.</li>
+ <li>Kiểm tra <b>điều kiện lọc</b> có dùng được index không (hàm bọc cột, ép kiểu ngầm).</li>
+ <li>Xem <b>khối lượng dữ liệu trả về</b> — nhiều khi không phải chậm mà là trả 200.000 dòng về màn hình.</li>
+ <li>Kiểm tra <b>thống kê</b> có cũ không.</li>
+ <li>Cuối cùng mới tính chuyện thêm index hoặc viết lại truy vấn.</li></ol>
+ <p>Và luôn <b>đo trước – đo sau</b> bằng con số, không nói "cảm giác nhanh hơn".</p>`,
+ life:`Giống bác sĩ: hỏi bệnh, chụp chiếu, rồi mới kê thuốc. Thêm index trước khi xem kế hoạch thực thi là kê thuốc trước khi khám.`},
+
+{id:"sql6", c:"sql", q:"Vì sao không nên sửa dữ liệu trực tiếp bằng UPDATE trên production?",
+ a:`<p>Vì ba lý do, và nên nói cả ba để thấy anh có kỷ luật:</p>
+ <ul><li><b>Không có vết</b>: không ai biết ai sửa, sửa gì, vì sao — một tháng sau số liệu lệch thì không lần ra.</li>
+ <li><b>Bỏ qua nghiệp vụ</b>: sửa tồn kho bằng UPDATE thì không sinh bút toán, không cập nhật các bảng liên quan.</li>
+ <li><b>Rủi ro thiếu WHERE</b>, và trên hệ thống sản xuất thì không có "làm lại từ đầu".</li></ul>
+ <p>Quy trình em quen làm: <b>có phiếu yêu cầu</b> → viết câu lệnh dạng cố định, không dùng biến → <b>sao lưu dòng bị ảnh hưởng</b> → chuẩn bị sẵn câu lệnh hoàn tác → chạy trong transaction, kiểm tra số dòng rồi mới commit.</p>`,
+ life:`Đây là câu rất dễ ghi điểm với công ty Nhật — họ coi trọng quy trình hơn tốc độ. Kể được là anh đã làm đúng như vậy ở chỗ cũ thì càng tốt.`,
+ code:`BEGIN TRAN;
+-- sao lưu trước
+SELECT * INTO BK_Stock_20261211 FROM Stock WHERE PartNo = 'A-229';
+UPDATE Stock SET Qty = 120 WHERE PartNo = 'A-229';
+-- kiểm tra rồi mới quyết định
+-- COMMIT;  /  ROLLBACK;`},
+
+{id:"sql7", c:"sql", q:"Stored procedure hay viết câu lệnh trong code — chọn thế nào?",
+ a:`<p>Không có bên nào thắng tuyệt đối, chọn theo bối cảnh:</p>
+ <ul><li><b>Stored procedure</b> hợp khi: xử lý khối lượng lớn ngay trong DB, nhiều hệ thống cùng dùng chung một nghiệp vụ, hoặc nơi quy trình triển khai code chậm mà sửa DB nhanh. Nhà máy Nhật rất hay theo hướng này.</li>
+ <li><b>Trong code</b> hợp khi: logic cần kiểm thử tự động, cần quản lý phiên bản bằng Git, cần gỡ lỗi dễ.</li></ul>
+ <p>Rủi ro lớn nhất của stored procedure là <b>logic nằm rải trong DB, không ai review, không có lịch sử thay đổi</b>. Nếu bên họ dùng nhiều SP, anh nên hỏi: <i>"các SP có được lưu trong Git không ạ?"</i> — câu hỏi này cho thấy anh có kinh nghiệm vận hành thật.</p>`,
+ life:`Em thấy anh đang làm dự án dùng SP rất nặng, nên thẻ này anh kể chuyện thật được: đã đọc, sửa và kiểm thử SP dài hàng nghìn dòng.`},
+
+{id:"sql8", c:"sql", q:"Sao lưu và phục hồi — nhà máy cần mức nào?",
+ a:`<p>Hai con số phải hỏi nghiệp vụ, không được tự quyết:</p>
+ <ul><li><b>RPO</b> — chấp nhận mất tối đa bao nhiêu dữ liệu (15 phút? 1 giờ?). Quyết định tần suất sao lưu log.</li>
+ <li><b>RTO</b> — chấp nhận dừng tối đa bao lâu. Quyết định có cần máy chủ dự phòng hay không.</li></ul>
+ <p>Mô hình tối thiểu: full hằng tuần + differential hằng ngày + transaction log mỗi 15-30 phút, theo nguyên tắc <b>3-2-1</b> (3 bản sao, 2 loại phương tiện, 1 bản ở nơi khác).</p>
+ <p>🔴 Điểm mấu chốt ai cũng quên: <b>bản sao lưu chưa từng phục hồi thử thì coi như không có</b>. Phải diễn tập định kỳ.</p>`,
+ life:`Giống bình chữa cháy treo tường 10 năm chưa kiểm tra. Lúc cháy mới biết hết hạn thì đã muộn.`},
+
+{id:"sql9", c:"sql", q:"Làm sao đảm bảo dữ liệu quét từ xưởng không bị trùng?",
+ a:`<p>Nhiều lớp, không dựa vào một lớp duy nhất:</p>
+ <ul><li><b>Khoá duy nhất ở DB</b> trên tổ hợp (mã sản phẩm + công đoạn + thời điểm), là lớp cuối cùng không ai vượt qua được.</li>
+ <li><b>Chặn ở ứng dụng</b>: cùng một mã quét lại trong vòng N giây thì bỏ qua — chống bấm cò hai lần.</li>
+ <li><b>Khoá chống trùng cho lần gửi lại</b> (idempotency key): thiết bị sinh mã riêng cho mỗi lần quét, gửi lại bao nhiêu lần cũng chỉ ghi một bản ghi.</li>
+ <li><b>Báo cáo rà soát</b>: liệt kê bản ghi nghi ngờ cho người phụ trách xem lại, vì có trường hợp trùng là hợp lệ (hàng rework).</li></ul>`,
+ life:`Giống quẹt thẻ chấm công: máy kêu "bíp" rồi vẫn quẹt thêm phát nữa cho chắc. Hệ thống phải hiểu đó là một lần, không phải hai.`},
+
+/* ================= LẬP TRÌNH NỀN ================= */
+{id:"code1", c:"code", q:"Hai người cùng sửa một bản ghi — anh xử lý thế nào?",
+ a:`<p>Đây là <b>khoá lạc quan (optimistic locking)</b>, và là câu rất hay gặp ở hệ thống nội bộ.</p>
+ <p>Cách làm: mỗi bản ghi có cột <b>phiên bản</b> hoặc <b>thời điểm cập nhật cuối</b>. Khi lưu, câu lệnh UPDATE kèm điều kiện phiên bản phải đúng như lúc mở. Nếu số dòng bị ảnh hưởng bằng 0 nghĩa là <b>người khác đã sửa trước</b> → báo cho người dùng chứ không ghi đè.</p>
+ <p>Đối lập là <b>khoá bi quan</b>: khoá bản ghi ngay khi mở màn hình. Chặt hơn nhưng dễ kẹt nếu người dùng mở rồi đi ăn cơm.</p>`,
+ life:`Giống hai người cùng sửa một tờ giấy: người về sau phải biết tờ giấy đã bị sửa rồi, chứ không phải chép đè lên và xoá mất công người trước.`,
+ code:`UPDATE DonHang
+SET    SoLuong = @sl, Version = Version + 1
+WHERE  Id = @id AND Version = @versionLucMo;
+-- @@ROWCOUNT = 0  =>  báo "dữ liệu đã bị người khác cập nhật"`},
+
+{id:"code2", c:"code", q:"Job chạy nền bị lỗi giữa chừng, chạy lại có nhân đôi dữ liệu không?",
+ a:`<p>Từ khoá cần nói ra: <b>idempotent</b> — chạy một lần hay mười lần cũng ra cùng kết quả.</p>
+ <p>Cách đạt được:</p>
+ <ul><li><b>Đánh dấu trạng thái từng bản ghi</b> (chờ xử lý / đang xử lý / xong / lỗi), chỉ lấy bản ghi chưa xong.</li>
+ <li><b>Khoá duy nhất</b> ở đích để lần ghi thứ hai bị chặn.</li>
+ <li><b>Chia nhỏ theo lô</b> và commit từng lô, thay vì một transaction khổng lồ — lỗi thì chỉ mất lô đang chạy.</li>
+ <li><b>Ghi log tiến độ</b> để biết dừng ở đâu.</li></ul>
+ <p>Và phải có <b>cơ chế chống chạy chồng</b>: job chạy 30 phút nhưng lịch 15 phút thì hai bản cùng chạy — cần khoá để chỉ một bản hoạt động.</p>`,
+ life:`Giống chuyển khoản bị mất mạng: bấm lại mà ngân hàng không chống trùng thì tiền đi hai lần. Mã giao dịch chính là khoá duy nhất.`},
+
+{id:"code3", c:"code", q:"Màn hình ngoài xưởng bị mất mạng lúc đang quét — thiết kế thế nào?",
+ a:`<p>Nguyên tắc: <b>không bao giờ chặn người đang đứng ở chuyền</b>.</p>
+ <ul><li>Ghi dữ liệu xuống <b>bộ nhớ tạm tại máy</b> (file / DB nhẹ) trước, báo "đã ghi" ngay.</li>
+ <li>Một tiến trình nền <b>gửi lên máy chủ</b>, có thử lại và giãn dần thời gian giữa các lần.</li>
+ <li>Hiển thị rõ <b>số bản ghi chưa gửi</b> để người dùng và IT nhìn thấy.</li>
+ <li>Dữ liệu phải có <b>khoá duy nhất</b> để gửi lại không trùng, và có mốc thời gian gốc tại thiết bị, không lấy thời gian lúc máy chủ nhận.</li></ul>
+ <p>🔴 Chi tiết hay bị quên: <b>đồng hồ máy trạm sai giờ</b> thì dữ liệu lệch ca. Phải đồng bộ thời gian toàn nhà máy.</p>`,
+ life:`Giống ghi phiếu giấy khi máy tính tiền hỏng — nhưng phiếu phải đánh số sẵn, không thì lúc nhập lại không biết thiếu tờ nào.`},
+
+{id:"code4", c:"code", q:"Anh ghi log như thế nào để sau này còn tìm được lỗi?",
+ a:`<p>Ba nguyên tắc:</p>
+ <ul><li><b>Có định danh xuyên suốt</b>: mỗi yêu cầu / mỗi lần quét có một mã riêng, log ở mọi tầng đều kèm mã đó — để nối được cả hành trình.</li>
+ <li><b>Log đủ ngữ cảnh</b>: ai, màn hình nào, dữ liệu đầu vào chính. Log "Error: object reference" là vô dụng.</li>
+ <li><b>Phân mức rõ ràng</b> và <b>không log dữ liệu nhạy cảm</b>.</li></ul>
+ <p>Thêm phần thực tế của nhà máy: log sinh ra rất nhanh, nên phải có <b>chính sách xoá/nén theo ngày</b>, nếu không đầy ổ đĩa là chết cả hệ thống — và đó là sự cố IT nhà máy kinh điển.</p>`,
+ life:`Log giống camera an ninh: lắp thì ai cũng lắp, nhưng lúc cần mới biết góc quay sai chỗ, hoặc ổ cứng đầy từ ba tháng trước.`},
+
+{id:"code5", c:"code", q:"Anh kiểm thử thế nào khi hệ thống không có môi trường test?",
+ a:`<p>Nói thật và nói cách xoay xở — nhà máy nhỏ rất hay thiếu môi trường test:</p>
+ <ul><li>Tự dựng <b>bản sao dữ liệu</b> trên máy mình hoặc máy chủ phụ, làm sạch dữ liệu nhạy cảm.</li>
+ <li>Chuẩn bị <b>kịch bản kiểm thử bằng văn bản</b> và nhờ chính người dùng xác nhận trước khi lên.</li>
+ <li>Luôn chuẩn bị <b>câu lệnh hoàn tác</b> và <b>bản sao lưu dòng dữ liệu bị tác động</b>.</li>
+ <li>Triển khai vào <b>khoảng thời gian an toàn</b> (giữa hai ca, cuối tuần), và theo dõi sát ngay sau đó.</li></ul>
+ <p>Rồi đề xuất cải thiện nhẹ nhàng: <i>"nếu được, em muốn dựng một môi trường kiểm thử tối thiểu, vì nó giảm rủi ro dừng chuyền."</i></p>`,
+ life:`Trả lời "không có môi trường test thì em không làm được" là trượt. Họ muốn người <b>xoay được trong điều kiện thiếu thốn</b>, nhưng vẫn có kỷ luật.`},
+
+{id:"code6", c:"code", q:"Anh quản lý mã nguồn và triển khai thế nào?",
+ a:`<p>Nói theo thực tế anh đang làm: dùng <b>Git</b>, mỗi thay đổi một nhánh riêng, tạo <b>pull request / merge request</b> để người khác xem lại, có mô tả gắn với mã công việc để truy ngược được.</p>
+ <p>Triển khai: có bản dựng cố định, ghi lại phiên bản nào đang chạy trên máy chủ, giữ bản cũ để quay lui.</p>
+ <p>Nếu nhà máy chưa có quy trình này — rất có thể — thì đừng chê, mà nói: <i>"em quen làm với Git và review chéo, nếu bên mình chưa dùng thì em có thể dựng dần, bắt đầu từ việc lưu lại lịch sử thay đổi của các chương trình nội bộ."</i></p>`,
+ life:`Ở nhà máy, nhiều chương trình nội bộ chỉ tồn tại dưới dạng file <code>bao_cao_v3_final_moi.xls</code> trên máy một người. Người đưa được Git vào là người tạo ra giá trị thấy ngay.`},
+
+{id:"code7", c:"code", q:"Người dùng yêu cầu thêm một cột vào báo cáo — anh làm gì trước?",
+ a:`<p>Trả lời theo thứ tự này sẽ gây ấn tượng là người có nghề:</p>
+ <ol><li><b>Hỏi để làm gì</b> — rất nhiều lần, thứ họ cần không phải cột đó mà là một câu trả lời nào đó.</li>
+ <li><b>Xác minh nguồn số liệu</b>: cột đó lấy từ đâu, có sẵn không, có đáng tin không.</li>
+ <li><b>Kiểm tra ảnh hưởng</b>: báo cáo này ai đang dùng, có xuất ra Excel ăn theo vị trí cột không (rất hay vỡ ở đây).</li>
+ <li><b>Ước lượng và chốt thời gian</b>, ghi lại yêu cầu bằng văn bản.</li></ol>
+ <p>Mục 3 là thứ phân biệt dev nhà máy có kinh nghiệm: người ta hay có file Excel macro đọc đúng cột thứ 7, thêm cột vào giữa là hỏng hết mà không ai báo.</p>`,
+ life:`Giống thợ sửa nhà: khách bảo "đục tường cho thoáng", thợ giỏi phải hỏi tường này có chịu lực không đã.`},
+
+{id:"code8", c:"code", q:"Anh tự học công nghệ mới thế nào?",
+ a:`<p>Câu này nhà máy hỏi để yên tâm rằng anh <b>chuyển được sang stack của họ</b>. Nên trả lời bằng ví dụ thật, không nói chung chung.</p>
+ <p>Khung: <i>"Em thường học bằng cách nhận một việc thật nhỏ trên công nghệ đó rồi làm tới nơi, thay vì đọc hết tài liệu rồi mới bắt đầu. Ví dụ gần nhất là khi em chuyển sang dự án hiện tại dùng kiến trúc dịch vụ phân tán, em bắt đầu bằng việc sửa lỗi nhỏ để hiểu luồng chạy, sau một tháng thì nhận được tính năng trọn vẹn."</i></p>
+ <p>Chốt lại hướng về họ: <i>"nên nếu bên mình dùng nền tảng khác, em nghĩ vài tuần là em làm việc được, còn phần nghiệp vụ sản xuất thì em có sẵn."</i></p>`,
+ life:`Luôn kết thúc câu trả lời bằng một nhịp <b>nối về vị trí đang ứng tuyển</b>. Đó là khác biệt giữa trả lời đúng và trả lời hay.`},
+
+/* ================= TÍCH HỢP HỆ THỐNG ================= */
+{id:"itg1", c:"itg", q:"Có mấy cách nối hai hệ thống? Ưu nhược từng cách?",
+ a:`<ul><li><b>File (CSV/Excel) qua thư mục chung hoặc SFTP</b>: đơn giản, hệ thống cũ nào cũng làm được. Nhược: trễ, khó biết lỗi, dễ trùng/thiếu file.</li>
+ <li><b>Đọc thẳng DB của nhau</b>: nhanh, nhưng <b>gắn chặt</b> — bên kia đổi cấu trúc là mình vỡ. Nên chỉ đọc qua view do họ cung cấp.</li>
+ <li><b>API</b>: rõ ràng, có phản hồi ngay. Nhược: hai bên phải cùng online, cần xử lý lỗi và thử lại.</li>
+ <li><b>Hàng đợi tin nhắn</b>: chịu được bên kia chết, xử lý được tải cao. Nhược: phức tạp hơn, cần người vận hành.</li></ul>
+ <p>Thực tế nhà máy Nhật: <b>file + bảng trung gian</b> vẫn rất phổ biến, đừng chê, vì nó bền và ai cũng hiểu.</p>`,
+ life:`File giống gửi thư, API giống gọi điện, hàng đợi giống nhắn tin có hộp thư thoại. Gọi điện tiện nhất nhưng người kia phải đang nghe máy.`},
+
+{id:"itg2", c:"itg", q:"Nối bằng file thì những gì hay hỏng?",
+ a:`<p>Danh sách này nói ra là biết người đã làm thật:</p>
+ <ul><li><b>Đọc file khi bên kia đang ghi dở</b> → phải dùng file tạm rồi đổi tên, hoặc file cờ báo đã xong.</li>
+ <li><b>Mã hoá ký tự</b>: tiếng Nhật Shift-JIS, tiếng Việt UTF-8 có/không BOM — sai là lỗi font hàng loạt.</li>
+ <li><b>Định dạng ngày và số</b>: 01/02 là tháng Một hay tháng Hai, dấu phẩy là phân cách nghìn hay thập phân.</li>
+ <li><b>File trùng hoặc thiếu</b>: cần quy ước tên có ngày giờ, và bảng ghi nhận file nào đã xử lý.</li>
+ <li><b>Xử lý lỗi giữa chừng</b>: nhập được 300/500 dòng thì sao — phải quyết định rõ là huỷ cả file hay giữ phần đã nhập + báo dòng lỗi.</li></ul>`,
+ life:`Chuyện mã hoá ký tự là <b>cực kỳ ăn điểm</b> với công ty Nhật, vì họ gặp hoài với tiếng Nhật. Nhắc Shift-JIS là họ biết anh từng làm thật.`},
+
+{id:"itg3", c:"itg", q:"Thiết kế bảng trung gian (staging) thế nào cho tốt?",
+ a:`<p>Bảng trung gian là nơi dữ liệu dừng chân giữa hai hệ thống. Cần có:</p>
+ <ul><li><b>Trạng thái</b>: mới / đang xử lý / thành công / lỗi.</li>
+ <li><b>Số lần thử</b> và <b>thời điểm thử gần nhất</b>.</li>
+ <li><b>Nội dung lỗi</b> lưu nguyên văn, để không phải đoán.</li>
+ <li><b>Dữ liệu gốc giữ nguyên</b>, không ghi đè khi xử lý — để còn đối chiếu.</li>
+ <li><b>Khoá duy nhất</b> theo mã nghiệp vụ, chống nhận trùng.</li></ul>
+ <p>Và quan trọng nhất: <b>một màn hình cho người vận hành</b> xem được hàng đợi, lọc bản ghi lỗi, bấm xử lý lại. Nếu chỉ IT mới xem được bằng câu lệnh SQL thì hệ thống đó phụ thuộc vào anh — không tốt cho chính anh.</p>`,
+ life:`Giống khay hồ sơ "chờ xử lý / đã xong / có vấn đề" trên bàn. Ai đi qua cũng nhìn được tình trạng, không cần hỏi.`},
+
+{id:"itg4", c:"itg", q:"Đồng bộ dữ liệu hai chiều — xử lý xung đột thế nào?",
+ a:`<p>Trước hết phải cố <b>tránh</b> hai chiều: xác định <b>mỗi trường dữ liệu do một hệ thống làm chủ</b>, bên kia chỉ đọc. Giải quyết được 80% vấn đề.</p>
+ <p>Nếu buộc phải hai chiều thì chọn sẵn luật và ghi vào tài liệu:</p>
+ <ul><li><b>Ai sửa sau thắng</b> (dựa vào mốc thời gian — nhớ đồng bộ giờ máy chủ).</li>
+ <li><b>Hệ thống nào ưu tiên hơn</b> cho từng trường.</li>
+ <li><b>Giữ cả hai và báo người xử lý</b> — chậm nhưng an toàn với dữ liệu quan trọng.</li></ul>
+ <p>Luôn <b>ghi log mọi lần xung đột</b>, vì tần suất xung đột cho biết thiết kế đang sai chỗ nào.</p>`,
+ life:`Hai vợ chồng cùng ghi vào sổ chi tiêu chung: phải thống nhất ai ghi khoản nào, chứ cứ ai nhớ thì ghi là cuối tháng không khớp.`},
+
+{id:"itg5", c:"itg", q:"Hệ thống của công ty mẹ bên Nhật không cho sửa — anh lấy dữ liệu kiểu gì?",
+ a:`<p>Theo thứ tự ưu tiên, từ sạch tới bẩn:</p>
+ <ol><li><b>Xin API hoặc view chỉ đọc</b> từ phía công ty mẹ — luôn hỏi trước, nhiều khi họ có sẵn.</li>
+ <li><b>Xin file kết xuất định kỳ</b>: họ đẩy file ra thư mục, mình nhận.</li>
+ <li><b>Đọc DB ở chế độ chỉ đọc</b>, qua tài khoản riêng và view, tránh đụng bảng gốc.</li>
+ <li>Cuối cùng mới là <b>kết xuất thủ công từ màn hình</b> rồi nhập lại — chấp nhận được tạm thời nhưng phải ghi rõ là giải pháp tạm.</li></ol>
+ <p>Dù chọn cách nào, phải <b>ghi lại thoả thuận bằng văn bản</b> với bên Nhật: lấy gì, bao lâu một lần, ai chịu trách nhiệm khi đổi cấu trúc. Người Nhật rất coi trọng việc này.</p>`,
+ life:`Đừng bao giờ nói "em sẽ tự lách vào DB của họ". Nói "em sẽ hỏi và thống nhất trước" — đó là câu trả lời hợp văn hoá của họ.`},
+
+{id:"itg6", c:"itg", q:"Máy quét barcode nối vào phần mềm bằng cách nào?",
+ a:`<ul><li><b>Keyboard-wedge (HID)</b>: súng quét giả làm bàn phím, gõ thẳng vào ô đang focus rồi Enter. Đơn giản nhất, không cần driver — nhưng nếu con trỏ không nằm đúng ô thì dữ liệu bay đi đâu không biết.</li>
+ <li><b>Cổng COM ảo (serial)</b>: ứng dụng chủ động đọc, kiểm soát tốt hơn, phân biệt được nhiều súng.</li>
+ <li><b>Máy quét cầm tay Android</b>: có ứng dụng riêng, gọi API, chạy được cả khi mạng chập chờn.</li></ul>
+ <p>Chi tiết thực tế: hậu tố kết thúc (Enter/Tab) phải cấu hình đúng, nếu không màn hình sẽ nhảy lung tung; và nên <b>kiểm tra độ dài + ký tự kiểm tra</b> của mã trước khi chấp nhận, tránh mã đọc thiếu.</p>`,
+ life:`Keyboard-wedge là lý do kinh điển của sự cố "quét xong mã hàng hiện trong ô ghi chú" — vì công nhân bấm nhầm chuột ra chỗ khác trước khi quét.`},
+
+{id:"itg7", c:"itg", q:"In nhãn barcode thì cần biết gì?",
+ a:`<ul><li><b>Máy in nhãn nhiệt</b> (Zebra, TSC, Sato...) thường nhận ngôn ngữ riêng như <b>ZPL</b> — gửi thẳng chuỗi lệnh qua cổng mạng, ổn định hơn in qua driver Windows nhiều.</li>
+ <li><b>Chất lượng mã</b>: độ phân giải, độ rộng vạch, vùng trống hai bên — in nhỏ quá là súng không đọc được, lỗi này rất hay gặp.</li>
+ <li><b>Chọn loại mã</b>: Code 128 cho chuỗi ngắn, QR hoặc DataMatrix khi cần nhiều dữ liệu hoặc nhãn nhỏ.</li>
+ <li><b>In lại</b>: phải quản lý, vì in lại nhãn serial là nguồn gốc của hàng trùng mã ngoài xưởng — nên ghi log ai in lại, lý do.</li></ul>`,
+ life:`Chi tiết "in lại nhãn" là thứ chỉ người làm xưởng mới nghĩ tới. Nói được là ghi điểm ngay.`},
+
+{id:"itg8", c:"itg", q:"Làm sao biết một luồng tích hợp đang hỏng mà không chờ người dùng báo?",
+ a:`<p>Phải <b>giám sát chủ động</b>, gồm:</p>
+ <ul><li><b>Cảnh báo thiếu dữ liệu</b>: đến giờ mà chưa nhận được file/bản ghi nào thì báo ngay. Đây là loại lỗi nguy hiểm nhất vì <b>im lặng</b>.</li>
+ <li><b>Cảnh báo tồn đọng</b>: hàng đợi vượt ngưỡng.</li>
+ <li><b>Cảnh báo tỉ lệ lỗi</b> tăng bất thường.</li>
+ <li><b>Báo cáo đối chiếu hằng ngày</b>: số bản ghi bên gửi và bên nhận phải khớp.</li></ul>
+ <p>Gửi cảnh báo qua email hoặc nhóm chat, kèm <b>đủ thông tin để xử lý</b> chứ không chỉ "có lỗi xảy ra".</p>`,
+ life:`Lỗi ồn ào thì ai cũng thấy. Lỗi đáng sợ là loại im lặng — ba tuần sau kế toán mới phát hiện thiếu dữ liệu, lúc đó không dựng lại được nữa.`},
+/* ================= HẠ TẦNG IT NHÀ MÁY ================= */
+{id:"ha1", c:"ha", q:"JD ghi \"ưu tiên cài đặt được hệ thống mạng, máy tính, thiết bị văn phòng\" — anh trả lời thế nào?",
+ a:`<p>Đây là phần yếu nhất của anh so với dân IT helpdesk, nên <b>không giả vờ giỏi</b>, mà đổi khung câu hỏi:</p>
+ <p><i>"Phần cài đặt máy tính, máy in, cấu hình mạng cơ bản thì em làm được và cũng từng phải tự xử lý khi triển khai hệ thống ngoài xưởng. Em không phải chuyên gia hạ tầng, nhưng đây là việc học nhanh. Thế mạnh của em là hiểu hệ thống sản xuất và viết được phần mềm cho nó — đó là phần khó tuyển hơn."</i></p>
+ <p>Thành thật về mức độ + khẳng định giá trị chính. Người phỏng vấn kỹ thuật sẽ hiểu ngay.</p>`,
+ life:`Nếu anh nói "em làm được hết" thì ngày đầu đi làm họ giao sửa máy in và chờ anh xử lý trong 10 phút. Nói đúng năng lực ngay từ đầu dễ sống hơn nhiều.`},
+
+{id:"ha2", c:"ha", q:"Mạng trong nhà máy khác mạng văn phòng ở chỗ nào?",
+ a:`<ul><li><b>Môi trường khắc nghiệt</b>: bụi, dầu, rung, nhiễu điện từ do máy hàn và biến tần → hay dùng cáp bọc giáp, switch công nghiệp.</li>
+ <li><b>Chia vùng (VLAN)</b>: mạng máy móc/PLC tách riêng khỏi mạng văn phòng, vì thiết bị điều khiển rất yếu về bảo mật và không chịu được quét mạng.</li>
+ <li><b>Wi-Fi phủ xưởng</b> cho máy quét cầm tay — khó hơn văn phòng vì kệ hàng kim loại chắn sóng, và xe nâng di chuyển cần chuyển vùng mượt.</li>
+ <li><b>IP tĩnh</b> cho máy in nhãn, máy quét cố định, màn hình chuyền — phải có <b>bảng quản lý IP</b>, nếu không vài năm là loạn.</li></ul>`,
+ life:`Chi tiết "kệ kim loại chắn sóng Wi-Fi" nghe nhỏ nhưng là nguyên nhân số một của sự cố "súng quét lúc được lúc không" — nói ra là họ biết anh từng ở trong xưởng.`},
+
+{id:"ha3", c:"ha", q:"Vì sao máy tính điều khiển máy móc thường không được cập nhật Windows?",
+ a:`<p>Vì chúng gắn với phần mềm của hãng máy, bản vá có thể làm hỏng driver hoặc phần mềm điều khiển, mà dừng máy thì thiệt hại lớn hơn nhiều so với rủi ro bảo mật. Nhiều máy còn chạy hệ điều hành rất cũ vì hãng không hỗ trợ bản mới.</p>
+ <p>Cách xử lý đúng không phải "cập nhật hết" mà là <b>cô lập</b>:</p>
+ <ul><li>Tách VLAN riêng, chặn ra Internet.</li>
+ <li>Khoá cổng USB hoặc kiểm soát chặt — USB là đường lây nhiễm chính trong nhà máy.</li>
+ <li>Sao lưu nguyên trạng ổ đĩa (image) để phục hồi nhanh thay vì vá lỗi.</li>
+ <li>Ghi rõ trong tài liệu máy nào thuộc diện ngoại lệ, có phê duyệt.</li></ul>`,
+ life:`Trả lời được câu này là anh chứng minh mình hiểu <b>vì sao nhà máy không giống công ty phần mềm</b> — ở đây sản xuất luôn thắng.`},
+
+{id:"ha4", c:"ha", q:"Máy chủ nội bộ nhà máy cần chuẩn bị những gì?",
+ a:`<ul><li><b>UPS</b> và quy trình tắt máy an toàn — mất điện đột ngột là nguyên nhân hỏng DB hàng đầu.</li>
+ <li><b>RAID</b> cho ổ đĩa, nhưng nhớ: RAID không phải sao lưu.</li>
+ <li><b>Sao lưu theo 3-2-1</b>, có một bản ở nơi khác.</li>
+ <li><b>Giám sát</b>: dung lượng ổ đĩa, CPU, dịch vụ còn chạy không, job đêm có chạy không.</li>
+ <li><b>Tài liệu</b>: máy chủ nào chạy gì, mật khẩu quản trị cất ở đâu, ai là người thay thế khi anh nghỉ.</li></ul>
+ <p>Ý cuối rất đáng nói ra, vì nhà máy sợ nhất cảnh <b>chỉ một người biết</b>.</p>`,
+ life:`Dung lượng ổ đĩa đầy là sự cố IT nhà máy phổ biến nhất, thường do file log hoặc bản sao lưu cũ không ai dọn. Cảnh báo sớm là xong.`},
+
+{id:"ha5", c:"ha", q:"Người dùng báo \"máy tính chậm\" — anh xử lý theo trình tự nào?",
+ a:`<ol><li><b>Hỏi cụ thể</b>: chậm khi làm gì, từ bao giờ, có ai khác bị không. Phân biệt ngay là lỗi một máy hay cả hệ thống.</li>
+ <li><b>Loại trừ theo lớp</b>: máy → mạng → máy chủ → ứng dụng. Nếu chỉ một người bị thì là máy; cả phòng bị thì là mạng hoặc máy chủ.</li>
+ <li><b>Xem số liệu</b>: CPU, RAM, ổ đĩa, thời gian phản hồi mạng — thay vì đoán.</li>
+ <li><b>Xử lý tạm để người ta làm việc tiếp</b>, rồi mới tìm nguyên nhân gốc.</li>
+ <li><b>Ghi lại</b> vào nhật ký sự cố, vì cùng một triệu chứng rất hay quay lại.</li></ol>`,
+ life:`Mục 4 là thứ phân biệt IT nhà máy với dev: ở đây <b>khôi phục sản xuất trước, điều tra sau</b>. Người dùng đang đứng chờ bên máy.`},
+
+{id:"ha6", c:"ha", q:"Quản lý tài khoản và phân quyền trong nhà máy nên làm thế nào?",
+ a:`<ul><li><b>Phân quyền theo vai trò</b>, không theo từng người — công nhân, tổ trưởng, quản lý sản xuất, kế toán, IT.</li>
+ <li><b>Tài khoản dùng chung ở xưởng</b> là thực tế không tránh được (một máy quét nhiều ca dùng), nhưng phải bù bằng việc <b>quét mã nhân viên khi thao tác</b> để biết ai làm.</li>
+ <li><b>Quy trình nghỉ việc</b>: khoá tài khoản ngay trong ngày — đây là lỗ hổng kinh điển ở công ty vừa và nhỏ.</li>
+ <li><b>Rà soát định kỳ</b> danh sách người có quyền cao.</li></ul>`,
+ life:`"Tài khoản của người nghỉ việc 2 năm trước vẫn đăng nhập được" là phát hiện đầu tiên của mọi đợt kiểm toán. Anh chủ động nhắc là ghi điểm.`},
+
+{id:"ha7", c:"ha", q:"Nhà máy muốn làm bảng theo dõi sản lượng treo ở xưởng — anh làm thế nào?",
+ a:`<p>Đây là yêu cầu rất hay gặp và rất dễ làm anh nổi bật, vì kết quả nhìn thấy được ngay.</p>
+ <ul><li>Màn hình TV + máy tính nhỏ chạy trình duyệt ở chế độ toàn màn hình, tự khởi động lại khi mất điện.</li>
+ <li>Trang web tự làm mới, <b>chữ to, màu rõ</b>, nhìn từ xa 5-10 mét được; dùng màu theo trạng thái (đạt/không đạt).</li>
+ <li>Chỉ hiển thị <b>3-5 con số quan trọng nhất</b>: kế hoạch, thực tế, chênh lệch, tình trạng chuyền.</li>
+ <li>Chịu được mất mạng: giữ số liệu cuối cùng và hiện rõ "dữ liệu lúc mấy giờ", không để màn hình trắng.</li></ul>`,
+ life:`Người Nhật gọi đây là <b>mieruka</b> (見える化) — trực quan hoá. Nhắc đúng từ này trong buổi phỏng vấn là một điểm cộng nhỏ nhưng đáng giá.`},
+
+{id:"ha8", c:"ha", q:"Phòng IT chỉ có 2-3 người thì anh sắp xếp công việc thế nào?",
+ a:`<p>Trả lời theo hướng <b>ưu tiên và tự động hoá</b>:</p>
+ <ul><li><b>Phân loại yêu cầu</b>: việc làm dừng sản xuất lên đầu, còn lại xếp hàng. Có một kênh tiếp nhận duy nhất, không nhận việc qua lời nói ở hành lang.</li>
+ <li><b>Tự động hoá việc lặp</b>: báo cáo định kỳ, tạo tài khoản, sao lưu — làm một lần rồi để máy chạy.</li>
+ <li><b>Viết tài liệu và hướng dẫn</b> để người dùng tự xử lý được việc nhỏ.</li>
+ <li><b>Không để kiến thức nằm trong đầu một người</b>: ghi lại cấu hình, quy trình, mật khẩu quản trị theo quy định.</li></ul>
+ <p>Đây cũng là chỗ anh thể hiện kinh nghiệm dẫn dắt mà không cần chức danh.</p>`,
+ life:`Ở team nhỏ, người tạo ra khác biệt không phải người làm nhanh nhất, mà là người <b>làm cho việc đó không cần làm lại</b>.`},
+
+/* ================= LÀM VIỆC VỚI NHẬT ================= */
+{id:"jp1", c:"jp", q:"Hourensou (報連相) là gì? Vì sao phải biết?",
+ a:`<p>Ba chữ: <b>Houkoku</b> (báo cáo) – <b>Renraku</b> (liên lạc) – <b>Soudan</b> (bàn bạc, xin ý kiến).</p>
+ <p>Nguyên tắc: <b>báo sớm, báo cả tin xấu, hỏi trước khi tự quyết</b>. Với người Nhật, im lặng rồi tự xử lý — kể cả xử lý đúng — vẫn bị đánh giá thấp hơn báo sớm rồi làm cùng.</p>
+ <p>Trong phỏng vấn, nhắc được từ này và nói <i>"em quen làm việc theo hourensou, có gì bất thường em báo ngay chứ không giấu"</i> là một điểm cộng rõ rệt.</p>`,
+ life:`Nhiều dev Việt nghĩ báo cáo nhiều là làm phiền sếp. Với người Nhật thì ngược lại: <b>không báo mới là vấn đề</b>.`},
+
+{id:"jp2", c:"jp", q:"Người Nhật đánh giá nhân viên qua điều gì nhiều nhất?",
+ a:`<ul><li><b>Giữ lời hứa về thời gian</b> — hứa thứ Sáu thì thứ Sáu phải có, hoặc báo trước chứ không im lặng tới hạn.</li>
+ <li><b>Tính nhất quán</b>, ổn định, ít gây bất ngờ. Giỏi mà thất thường kém giá trị hơn khá mà đều đặn.</li>
+ <li><b>Thái độ với sai sót</b>: nhận lỗi, phân tích nguyên nhân, đưa biện pháp phòng ngừa tái diễn.</li>
+ <li><b>Làm đến nơi đến chốn</b>, kể cả việc nhỏ và không ai nhìn thấy.</li></ul>
+ <p>Chú ý thứ <b>không</b> nằm trong danh sách: sự thông minh thể hiện bằng cách tranh luận thắng người khác.</p>`,
+ life:`Ở công ty Nhật, "em làm xong rồi nhưng chưa báo" tương đương "chưa làm". Đây là khác biệt văn hoá lớn nhất mà dev hay vấp.`},
+
+{id:"jp3", c:"jp", q:"Khi xảy ra sự cố, người Nhật muốn thấy gì trong báo cáo?",
+ a:`<p>Theo khung quen thuộc của họ:</p>
+ <ol><li><b>Hiện tượng</b>: xảy ra gì, lúc nào, ảnh hưởng ai, mức độ.</li>
+ <li><b>Xử lý tạm thời</b>: đã làm gì để sản xuất chạy lại.</li>
+ <li><b>Nguyên nhân gốc</b>: truy tới cùng, thường hỏi "tại sao" nhiều lần (5 whys).</li>
+ <li><b>Biện pháp ngăn tái diễn</b> — phần họ coi trọng nhất.</li>
+ <li><b>Bài học và cập nhật quy trình</b>.</li></ol>
+ <p>🔴 Điểm quan trọng: văn hoá của họ là <b>truy nguyên nhân, không truy người</b>. Trả lời "do bạn A làm sai" là sai hướng; phải là "quy trình chưa có bước kiểm tra nên ai cũng có thể sai".</p>`,
+ life:`Đây là câu trả lời có thể làm nên cả buổi phỏng vấn. Nếu anh kể được một sự cố thật ở Toyota theo đúng 5 bước này, người Nhật sẽ rất yên tâm.`},
+
+{id:"jp4", c:"jp", q:"Chuyên gia Nhật yêu cầu một đằng, trưởng phòng Việt yêu cầu một nẻo — anh làm gì?",
+ a:`<p>Nguyên tắc: <b>không tự chọn phe, không tự quyết, và tuyệt đối không âm thầm làm theo một bên</b>.</p>
+ <ol><li>Xác nhận lại từng bên để chắc mình hiểu đúng — rất nhiều lần mâu thuẫn chỉ là hiểu nhầm do ngôn ngữ.</li>
+ <li>Viết ra <b>bằng văn bản</b> hai yêu cầu và điểm khác nhau, kèm ảnh hưởng của mỗi phương án.</li>
+ <li>Đề nghị hai bên chốt, mình trình bày dữ kiện chứ không phán xử.</li>
+ <li>Ghi lại kết luận và gửi cho cả hai.</li></ol>
+ <p>Cách này vừa đúng văn hoá <b>soudan</b>, vừa bảo vệ chính anh khi sau này có ai hỏi lại.</p>`,
+ life:`Người đưa ra lựa chọn kèm hệ quả, chứ không đưa ra phán quyết, luôn là người được tin cậy lâu nhất ở công ty Nhật.`},
+
+{id:"jp5", c:"jp", q:"Đi đào tạo tại Nhật — hỏi gì cho đúng mực?",
+ a:`<p>JD có nhắc, nên hỏi là hợp lý, nhưng hỏi theo hướng <b>đóng góp</b> chứ không phải quyền lợi:</p>
+ <p><i>"Em thấy bên mình có chương trình đào tạo tại Nhật. Cho em hỏi chương trình đó thường dành cho vị trí nào và sau khi về thì anh/chị kỳ vọng người đi học đảm nhiệm việc gì ạ?"</i></p>
+ <p>Câu này cho thấy anh quan tâm tới <b>trách nhiệm sau đào tạo</b>, không phải chuyến đi. Đó đúng là cách người Nhật nhìn việc cử người đi học.</p>`,
+ life:`Hỏi "đi được mấy lần một năm, công ty trả chi phí gì" ở vòng phỏng vấn đầu là hớ. Để dành tới lúc nhận offer.`},
+
+/* ================= TÌNH HUỐNG ================= */
+{id:"th1", c:"th", q:"2 giờ sáng chuyền dừng vì hệ thống lỗi, anh đang ngủ — kể cách xử lý",
+ a:`<p>Trình tự nên nói:</p>
+ <ol><li><b>Nhận cuộc gọi và xác định mức độ</b>: dừng cả chuyền hay một trạm, bao nhiêu người đang chờ.</li>
+ <li><b>Ưu tiên phục hồi sản xuất</b>, kể cả bằng phương án tạm: chuyển sang ghi tay có mẫu sẵn, hoặc mở chế độ bỏ qua một bước có kiểm soát.</li>
+ <li><b>Kết nối từ xa</b> xử lý; nếu không được thì lên nhà máy.</li>
+ <li><b>Ghi lại toàn bộ dữ liệu phát sinh trong thời gian tạm</b> để nhập bù, không để mất truy xuất.</li>
+ <li>Sáng hôm sau <b>báo cáo đủ 5 phần</b> và đề xuất ngăn tái diễn.</li></ol>
+ <p>🔴 Nên hỏi ngược luôn trong buổi phỏng vấn: <i>"bên mình có quy định trực sự cố ngoài giờ không ạ?"</i> — vừa thể hiện anh hiểu việc, vừa là thông tin anh cần biết trước khi nhận việc.</p>`,
+ life:`Phương án tạm bằng giấy nghe có vẻ thô sơ nhưng chính là câu trả lời đúng. Người nghĩ ngay tới việc "nhập bù dữ liệu sau" mới là người có kinh nghiệm thật.`},
+
+{id:"th2", c:"th", q:"Giám đốc sản xuất đòi báo cáo gấp trong hôm nay, nhưng anh đang dở việc quan trọng khác",
+ a:`<p>Không nói "không", cũng không nhận bừa. Trả lời theo công thức <b>hiện trạng – lựa chọn – xin quyết định</b>:</p>
+ <p><i>"Hiện em đang làm việc X, hạn là ngày mai. Nếu làm báo cáo này trong hôm nay thì X sẽ lùi một ngày. Anh/chị cho em biết việc nào ưu tiên hơn ạ? Hoặc nếu cần ngay con số thì em có thể lấy số thô trong 30 phút, bản đầy đủ gửi sáng mai."</i></p>
+ <p>Phương án thứ ba — <b>bản nhanh trước, bản đầy đủ sau</b> — là thứ làm người phỏng vấn gật đầu, vì nó giải quyết nhu cầu thật của người hỏi.</p>`,
+ life:`Phần lớn yêu cầu "gấp" thực chất chỉ cần <b>một con số</b>, không cần cả báo cáo. Hỏi "anh cần con số gì để quyết định ạ?" tiết kiệm được cả ngày làm việc.`},
+
+{id:"th3", c:"th", q:"Anh phát hiện dữ liệu đã sai suốt 2 tháng nhưng chưa ai biết — làm gì?",
+ a:`<p>Chỉ có một câu trả lời đúng: <b>báo ngay</b>. Nhưng báo có chuẩn bị:</p>
+ <ol><li><b>Xác định phạm vi</b> trước khi báo: sai từ khi nào, bao nhiêu bản ghi, ảnh hưởng tới báo cáo nào, ai đã dùng số liệu đó.</li>
+ <li><b>Báo cho cấp trên trực tiếp trước</b>, kèm phạm vi và phương án.</li>
+ <li><b>Đề xuất cách sửa</b>: sửa dữ liệu quá khứ hay chỉ sửa từ nay, có cần báo lại cho bên đã nhận số liệu sai không.</li>
+ <li><b>Chặn tái diễn</b>: thêm kiểm tra đối chiếu tự động.</li></ol>
+ <p>🔴 Tuyệt đối không âm thầm sửa dữ liệu rồi im lặng. Ở công ty Nhật, giấu lỗi là lỗi nặng hơn chính cái lỗi đó rất nhiều.</p>`,
+ life:`Câu này là bài kiểm tra tính trung thực, không phải kiểm tra kỹ thuật. Trả lời thẳng và dứt khoát.`},
+
+{id:"th4", c:"th", q:"Người dùng không chịu dùng hệ thống mới, vẫn ghi sổ tay — anh làm gì?",
+ a:`<p>Đừng coi là vấn đề thái độ, hãy coi là <b>vấn đề thiết kế</b>.</p>
+ <ol><li><b>Xuống tận nơi xem họ làm</b> — thường sẽ thấy lý do rất thật: màn hình chậm, thao tác nhiều bước, phải tháo găng tay mới bấm được, chữ nhỏ không nhìn rõ trong xưởng tối.</li>
+ <li><b>Sửa đúng điểm cản trở</b>, ưu tiên giảm số thao tác.</li>
+ <li><b>Chỉ ra lợi ích cho chính họ</b>, không chỉ cho quản lý: không phải cộng sổ cuối ca nữa.</li>
+ <li><b>Nhờ tổ trưởng làm người dùng mẫu</b>, lan dần thay vì ép từ trên.</li>
+ </ol>
+ <p>Kết: <i>"Theo em, hệ thống bị từ chối thường là do mình chưa hiểu công việc thực tế của họ, chứ không phải do họ bảo thủ."</i></p>`,
+ life:`Đây lại chính là <b>genchi genbutsu</b> — ra tận hiện trường xem. Người Nhật nghe câu "em xuống chuyền xem họ thao tác" là yên tâm ngay.`},
+
+{id:"th5", c:"th", q:"Một mình anh ôm hết hệ thống, sếp hỏi \"anh nghỉ thì sao\" — trả lời thế nào?",
+ a:`<p>Trả lời như người đã nghĩ tới chuyện đó từ trước:</p>
+ <p><i>"Em coi việc đó là trách nhiệm của mình. Cụ thể là em viết tài liệu hệ thống và quy trình xử lý sự cố thường gặp, để sẵn ở nơi phòng IT truy cập được; mã nguồn và cấu hình lưu tập trung chứ không để trên máy cá nhân; và những việc định kỳ thì tự động hoá hoặc có hướng dẫn từng bước để người khác làm thay được."</i></p>
+ <p>Người sợ bị thay thế nên giữ bí quyết thường là người <b>không được thăng tiến</b>, vì không ai dám rút họ ra khỏi vị trí đó.</p>`,
+ life:`Câu trả lời này vừa đúng chuyên môn vừa là chiến lược nghề nghiệp thật: muốn lên vị trí cao hơn thì trước hết phải làm cho vị trí hiện tại không cần đến mình.`},
+
+{id:"th6", c:"th", q:"Hệ thống hãng mẹ bên Nhật có lỗi, họ bảo \"đúng thiết kế\" — anh xử lý sao?",
+ a:`<ol><li><b>Chuẩn bị bằng chứng</b>: dữ liệu cụ thể, các bước tái hiện, ảnh chụp màn hình, số liệu đúng phải là bao nhiêu. Không tranh luận bằng cảm nhận.</li>
+ <li><b>Mô tả ảnh hưởng tới sản xuất</b> bằng con số — họ ra quyết định dựa trên tác động, không dựa trên đúng/sai.</li>
+ <li><b>Chấp nhận nếu đúng là thiết kế</b>, và chuyển sang bàn giải pháp bù: làm thêm một bước ở phía mình.</li>
+ <li><b>Ghi lại</b> kết luận, để lần sau không bàn lại từ đầu.</li></ol>
+ <p>Giữ quan hệ quan trọng hơn thắng một lần tranh luận — nhất là khi mình còn phải làm việc với họ nhiều năm.</p>`,
+ life:`"Đúng thiết kế" rất nhiều khi là thật: thiết kế đó hợp với nhà máy bên Nhật nhưng không hợp quy trình bên Việt Nam. Hiểu điều đó thì bớt bực.`},
+
+{id:"th7", c:"th", q:"Anh có sẵn sàng làm việc ngoài giờ khi nhà máy cần không?",
+ a:`<p>Trả lời tích cực nhưng <b>có khung</b>, đừng hứa vô hạn:</p>
+ <p><i>"Em hiểu đặc thù sản xuất nên khi có sự cố ảnh hưởng chuyền thì em sẵn sàng hỗ trợ ngoài giờ, kể cả cuối tuần. Ở Toyota em đã quen với việc này. Em chỉ muốn hỏi thêm là bên mình có lịch trực luân phiên không ạ, vì nếu có nhiều người cùng chia thì sẽ bền hơn cho cả nhóm."</i></p>
+ <p>Vế sau vừa trả lời được câu hỏi, vừa <b>khéo léo lấy thông tin</b> về mức độ ngoài giờ thật sự — thứ anh cần biết trước khi quyết định.</p>`,
+ life:`Nói "em sẵn sàng bất cứ lúc nào" là mở cửa cho việc gọi 2h sáng mỗi tuần mà không có chế độ. Hãy đồng ý kèm một câu hỏi.`},
+
+/* ================= CÂU HỎI NGƯỢC ================= */
+{id:"hoi1", c:"hoi", q:"Hệ thống ERP/MES bên mình hiện tại là gì?",
+ a:`<p><b>Câu hỏi số một, hỏi sớm.</b> Hỏi đầy đủ ba vế:</p>
+ <p><i>"Hệ thống bên mình đang dùng là sản phẩm của hãng nào, do công ty mẹ bên Nhật triển khai hay mình tự phát triển, và chạy trên nền tảng gì ạ?"</i></p>
+ <p>Câu trả lời quyết định mọi thứ còn lại:</p>
+ <ul><li>Sản phẩm lớn đóng gói → việc của anh thiên về cấu hình + ứng dụng vệ tinh.</li>
+ <li>Hệ thống tự phát triển → anh viết code thật, cơ hội tốt.</li>
+ <li>Hệ thống của công ty mẹ, khoá hoàn toàn → nhiều khả năng chủ yếu là vận hành, cân nhắc kỹ.</li></ul>`,
+ life:`HR không trả lời được câu này thì để dành cho vòng kỹ thuật. Đừng bỏ qua — đây là thứ quyết định 3 năm tới của anh.`},
+
+{id:"hoi2", c:"hoi", q:"Công việc chia thế nào giữa phát triển, vận hành và hạ tầng?",
+ a:`<p><i>"Cho em hỏi công việc của vị trí này chia khoảng bao nhiêu phần trăm cho phát triển phần mềm, bao nhiêu cho hỗ trợ người dùng và vận hành, bao nhiêu cho hạ tầng máy móc ạ?"</i></p>
+ <p>Hỏi bằng phần trăm, vì hỏi chung chung thì ai cũng trả lời "có cả hai". Con số mới nói lên sự thật.</p>
+ <p>Mốc để anh tự đánh giá: nếu phát triển dưới 30% thì thực chất đây là vị trí vận hành, và cần tính lại chuyện lương và lộ trình.</p>`,
+ life:`Đây là câu hỏi anh <b>phải</b> hỏi, vì nó chính là điều JD không ghi và cũng là rủi ro lớn nhất của vị trí này.`},
+
+{id:"hoi3", c:"hoi", q:"Phòng IT có bao nhiêu người, ai sẽ làm việc cùng em?",
+ a:`<p><i>"Phòng IT bên mình hiện có bao nhiêu anh chị em ạ, và vị trí này sẽ báo cáo trực tiếp cho ai?"</i></p>
+ <p>Thông tin rút ra:</p>
+ <ul><li>1-2 người → anh sẽ ôm tất cả, tự do nhưng cô đơn, không ai review và không ai thay khi nghỉ phép.</li>
+ <li>5+ người → có phân công, học được từ đồng nghiệp, nhưng ít quyền quyết định hơn.</li>
+ <li>Báo cáo cho người kỹ thuật hay cho kế toán/hành chính cũng rất đáng biết — nó quyết định đề xuất của anh có được hiểu hay không.</li></ul>`,
+ life:`Hỏi thêm: "vị trí này là tuyển mới hay thay người cũ ạ?" Nếu thay người cũ, hỏi tiếp lý do — câu trả lời nói lên rất nhiều về môi trường.`},
+
+{id:"hoi4", c:"hoi", q:"Dự án hoặc khó khăn lớn nhất của phòng IT trong 1 năm tới là gì?",
+ a:`<p><i>"Trong một năm tới, phòng IT bên mình có dự án lớn nào không, hoặc vấn đề nào anh/chị đang muốn giải quyết nhất ạ?"</i></p>
+ <p>Đây là câu hỏi <b>hay nhất</b> để hỏi người phỏng vấn kỹ thuật, vì:</p>
+ <ul><li>Cho anh biết công ty đang đầu tư hay chỉ duy trì.</li>
+ <li>Cho anh cơ hội nối ngay: <i>"chỗ đó em từng làm ở Toyota..."</i></li>
+ <li>Thể hiện anh nghĩ về đóng góp, không chỉ nghĩ về đãi ngộ.</li></ul>`,
+ life:`Nếu câu trả lời là "cũng không có gì, chủ yếu duy trì thôi" thì anh biết vị trí này ổn định thật, nhưng sẽ ít việc để phát triển.`},
+
+{id:"hoi5", c:"hoi", q:"Quy trình triển khai thay đổi lên hệ thống đang chạy thế nào?",
+ a:`<p><i>"Khi cần sửa hoặc thêm chức năng, bên mình có môi trường kiểm thử riêng không, và quy trình phê duyệt trước khi đưa lên hệ thống thật ra sao ạ?"</i></p>
+ <p>Câu này cho anh biết mức độ trưởng thành của tổ chức, và cũng ngầm cho họ thấy anh là người có kỷ luật.</p>
+ <p>Nếu họ nói "sửa thẳng trên hệ thống thật thôi" thì đó không phải lý do từ chối, nhưng anh biết việc đầu tiên nên làm khi vào là dựng môi trường kiểm thử — và nên nói ra ngay lúc đó như một đóng góp.</p>`,
+ life:`Biến một điểm yếu của họ thành đề xuất của mình ngay trong buổi phỏng vấn là cách ghi điểm rất mạnh.`},
+
+{id:"hoi6", c:"hoi", q:"Một ngày làm việc điển hình của vị trí này thế nào?",
+ a:`<p><i>"Anh/chị mô tả giúp em một ngày làm việc bình thường của vị trí này được không ạ?"</i></p>
+ <p>Câu hỏi đơn giản nhưng lộ ra nhiều thứ nhất: giờ vào ca, có họp đầu ca không, tỉ lệ thời gian ngồi bàn so với đi xưởng, có phải trực điện thoại không, cao điểm vào lúc nào trong tháng.</p>
+ <p>Nghe xong anh sẽ hình dung được mình có chịu được nhịp đó trong 3 năm không — quan trọng hơn con số lương nhiều.</p>`,
+ life:`Nhà máy thường vào ca sớm, có nơi 7h30 hoặc sớm hơn. Nếu anh chưa quen dậy sớm thì đây là thứ cần biết trước, không phải sau khi ký.`},
+
+{id:"hoi7", c:"hoi", q:"Công ty đánh giá kết quả công việc của IT bằng tiêu chí nào?",
+ a:`<p><i>"Bên mình đánh giá hiệu quả công việc của vị trí này dựa trên những tiêu chí gì ạ?"</i></p>
+ <p>Giúp anh biết: họ đo bằng số sự cố, bằng thời gian phản hồi, bằng dự án hoàn thành, hay không đo gì cả.</p>
+ <p>Và nếu có tiêu chí rõ ràng thì anh có cơ sở để <b>đàm phán tăng lương sau này</b>, vì đã biết trước thước đo.</p>`,
+ life:`Nơi không có tiêu chí đánh giá nào thì tăng lương phụ thuộc cảm tính và thâm niên. Biết trước để đừng kỳ vọng sai.`},
+
+{id:"hoi8", c:"hoi", q:"Em còn hỏi gì nữa không? — Khi không còn gì để hỏi thì nói gì?",
+ a:`<p>Không bao giờ trả lời "dạ không ạ". Dùng câu kết này:</p>
+ <p><i>"Em hỏi đủ rồi ạ. Em chỉ muốn nói thêm là sau khi nghe anh/chị trao đổi, em thấy vị trí này khá hợp với kinh nghiệm hệ thống sản xuất của em. Nếu được nhận, việc đầu tiên em muốn làm là dành thời gian xuống xưởng để hiểu quy trình thực tế trước khi đụng tới hệ thống. Không biết anh/chị còn băn khoăn gì về hồ sơ của em để em làm rõ thêm không ạ?"</i></p>
+ <p>Câu cuối rất mạnh: nó cho anh <b>cơ hội gỡ ngay một nghi ngại</b> mà nếu không hỏi thì nó sẽ âm thầm làm anh trượt.</p>`,
+ life:`"Việc đầu tiên em làm là xuống xưởng" — với nhà máy Nhật, không có câu kết nào ăn điểm hơn câu này.`},
+
+/* ================= ĐÀM PHÁN LƯƠNG ================= */
+{id:"luong1", c:"luong", q:"Mức lương mong muốn của em là bao nhiêu?",
+ a:`<p>Đã biết họ đưa 22 triệu gross, nên không nói con số thấp hơn và cũng không nói quá xa.</p>
+ <p><i>"Em được trao đổi là khoảng 22 triệu gross. Với gần 9 năm kinh nghiệm, trong đó hơn 6 năm làm đúng mảng hệ thống sản xuất, và vị trí này có cả phần phát triển chứ không chỉ vận hành, em mong muốn ở mức <b>25 triệu</b>. Tuy nhiên em cũng quan tâm tới tổng thu nhập, nên nếu anh/chị chia sẻ thêm về phụ cấp và thưởng thì em sẵn sàng trao đổi thêm ạ."</i></p>
+ <p>Ba thứ trong câu này: <b>neo một con số cụ thể</b>, <b>nêu lý do</b>, và <b>để ngỏ cửa</b> để không bị cắt đứt.</p>`,
+ life:`Đưa 25 khi họ nói 22 là biên độ hợp lý — đủ để có chỗ thương lượng, không quá cao đến mức họ nghĩ anh không nghiêm túc.`},
+
+{id:"luong2", c:"luong", q:"Lý do nào chính đáng nhất để đề nghị cao hơn 22 triệu?",
+ a:`<p>Không dùng lý do "em cần tiền" hay "chỗ cũ em cao hơn". Dùng lý do <b>giá trị anh mang lại</b>:</p>
+ <ul><li><b>Em làm được cả phát triển</b>, nghĩa là những việc phải thuê ngoài thì em làm nội bộ được — tiết kiệm chi phí thật.</li>
+ <li><b>Em không cần đào tạo về nghiệp vụ sản xuất</b>, vào là chạy ngay, rút ngắn vài tháng so với người mới.</li>
+ <li><b>Em có kinh nghiệm dẫn dắt nhóm</b>, nên khi phòng IT mở rộng thì em đảm nhiệm được.</li>
+ <li><b>Em quen làm việc với người Nhật và tài liệu tiếng Nhật</b>.</li></ul>
+ <p>Mỗi lý do đều quy về một câu: <b>thuê em rẻ hơn tổng chi phí của phương án khác</b>.</p>`,
+ life:`Người quyết định lương nghĩ bằng chi phí thay thế, không nghĩ bằng nhu cầu của anh. Luôn nói theo ngôn ngữ của họ.`},
+
+{id:"luong3", c:"luong", q:"Nếu họ không lên được lương thì xin thêm gì?",
+ a:`<p>Nhiều nhà máy bị khống chế khung lương theo cấp bậc, không phá được. Lúc đó chuyển sang các thứ có giá trị thật:</p>
+ <ul><li><b>Rút ngắn thời gian thử việc</b> hoặc hưởng 100% lương trong thời gian thử việc.</li>
+ <li><b>Cam kết xem xét lại lương sau 6 tháng</b>, kèm tiêu chí rõ ràng — ghi vào thư mời làm việc.</li>
+ <li><b>Phụ cấp</b>: đi lại, điện thoại, trách nhiệm.</li>
+ <li><b>Ghi rõ phần phát triển phần mềm vào mô tả công việc</b> — thứ này không tốn tiền của họ nhưng giữ giá trị nghề nghiệp cho anh.</li>
+ <li><b>Chương trình đào tạo tại Nhật</b>.</li></ul>`,
+ life:`Điểm thứ tư là thứ đáng giá nhất về dài hạn mà hầu như không ai nghĩ tới xin. Nó quyết định CV của anh 3 năm nữa trông như thế nào.`},
+
+{id:"luong4", c:"luong", q:"Khi nào thì nói con số? Ai nên nói trước?",
+ a:`<p>Trường hợp của anh đã khác thông thường: <b>họ nói trước rồi</b> (22 triệu gross), nên anh không phải đoán.</p>
+ <p>Nguyên tắc còn lại:</p>
+ <ul><li><b>Đừng bàn lương ở đầu buổi.</b> Nếu HR hỏi sớm, nói: <i>"em muốn hiểu rõ công việc trước đã, phần thu nhập em tin hai bên sẽ thống nhất được ạ."</i></li>
+ <li>Nói con số <b>sau khi họ đã thấy anh phù hợp</b> — giá trị của anh càng rõ thì biên độ thương lượng càng rộng.</li>
+ <li>Khi nói thì nói <b>một con số</b>, không nói khoảng, vì nói "22-25" thì chắc chắn nhận được 22.</li></ul>`,
+ life:`Quy tắc "đừng nói khoảng" là thứ mất tiền nhiều nhất. Nói khoảng là tự chọn đầu thấp giúp người ta.`},
+
+{id:"luong5", c:"luong", q:"Họ hỏi \"em đang có offer nào khác không?\" — trả lời sao?",
+ a:`<p>Nói thật nhưng <b>không dùng làm đòn ép</b>, vì với công ty Nhật, ép giá dễ phản tác dụng.</p>
+ <p><i>"Em có đang trao đổi với một đơn vị khác ạ, nhưng em chưa có quyết định. Em ưu tiên chỗ nào mà công việc hợp với kinh nghiệm của em và gắn bó được lâu dài, nên em muốn tìm hiểu kỹ vị trí bên mình."</i></p>
+ <p>Thông điệp ngầm: anh <b>có lựa chọn</b> (nên đừng trả quá thấp), nhưng anh <b>thật sự quan tâm chỗ này</b> (nên không phải người mặc cả).</p>
+ <p>🔴 Không bịa offer không có. Vòng sau họ hỏi chi tiết là lộ ngay.</p>`,
+ life:`Anh đang có vòng ATI thật, nên câu này anh nói hoàn toàn thật mà vẫn có trọng lượng. Đó là lợi thế — đừng vứt đi bằng cách giấu.`},
+
+{id:"luong6", c:"luong", q:"Nhận được lời mời làm việc rồi, kiểm tra những gì trước khi ký?",
+ a:`<p>Đối chiếu <b>thư mời bằng văn bản</b> với những gì đã trao đổi miệng:</p>
+ <ul><li>Lương gross chính xác, và <b>lương đóng bảo hiểm</b> là bao nhiêu.</li>
+ <li><b>Phụ cấp</b> liệt kê rõ từng khoản, có nằm ngoài lương không.</li>
+ <li><b>Thưởng</b>: mấy tháng, điều kiện gì, có phải làm đủ 12 tháng mới được không.</li>
+ <li><b>Thời gian thử việc</b> và % lương trong thời gian đó.</li>
+ <li><b>Chức danh và mô tả công việc</b> — nhất là có ghi phần phát triển phần mềm không.</li>
+ <li>Giờ làm, ca, quy định ngoài giờ, địa điểm làm việc cụ thể.</li>
+ <li>Điều khoản cam kết sau đào tạo tại Nhật (nếu có) — <b>đọc kỹ phần bồi hoàn</b>.</li></ul>
+ <p>🔴 Chỉ nộp đơn xin nghỉ ở chỗ hiện tại <b>sau khi đã ký</b> thư mời làm việc.</p>`,
+ life:`Điều khoản bồi hoàn sau đào tạo nước ngoài có thể buộc gắn bó vài năm hoặc đền tiền. Không phải điều xấu, nhưng phải biết trước khi ký chứ không phải lúc muốn nghỉ.`}
+];
+
+/* ---------------- state ---------------- */
+const STORE_KEY = "mes-flashcards-v1";
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { marks = {}; }
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(marks)); } catch (e) {}
+}
+
+let activeCat = "all";
+let onlyUnknown = false;
+let autoReveal = false;
+let showExamples = true;
+let order = CARDS.map(c => c.id);
+let idx = 0;
+let revealed = false;
+
+const $ = id => document.getElementById(id);
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function deck() {
+  return order
+    .map(id => CARDS.find(c => c.id === id))
+    .filter(c => activeCat === "all" || c.c === activeCat)
+    .filter(c => !onlyUnknown || marks[c.id] !== "known");
+}
+
+function catItems() {
+  const counts = { all: CARDS.length };
+  for (const c of CARDS) counts[c.c] = (counts[c.c] || 0) + 1;
+  return [[["all", "Tất cả"]].concat(Object.entries(CATS)), counts];
+}
+
+function renderCats() {
+  const [items, counts] = catItems();
+  const cur = items.find(([k]) => k === activeCat) || items[0];
+  $("catLabel").textContent = cur[1];
+  $("catCount").textContent = counts[cur[0]] || 0;
+  $("catPanel").innerHTML = items.map(([k, label]) =>
+    `<button class="catitem" type="button" role="option" data-cat="${k}" aria-current="${k === activeCat}">${label}<span class="n">${counts[k] || 0}</span></button>`
+  ).join("");
+  $("catPanel").querySelectorAll(".catitem").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      idx = 0; revealed = autoReveal;
+      closeCats();
+      renderCats(); render();
+    });
+  });
+}
+
+function catsOpen() { return !$("catPanel").hidden; }
+function openCats()  { $("catPanel").hidden = false; $("catBtn").setAttribute("aria-expanded", "true"); }
+function closeCats() { $("catPanel").hidden = true;  $("catBtn").setAttribute("aria-expanded", "false"); }
+
+$("catBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  if (catsOpen()) closeCats(); else openCats();
+});
+document.addEventListener("click", e => {
+  if (catsOpen() && !e.target.closest(".catmenu")) closeCats();
+});
+
+function renderCounts() {
+  let known = 0, unknown = 0;
+  for (const c of CARDS) {
+    if (marks[c.id] === "known") known++;
+    else if (marks[c.id] === "unknown") unknown++;
+  }
+  $("cKnown").textContent = known;
+  $("cUnknown").textContent = unknown;
+  $("cTotal").textContent = CARDS.length;
+}
+
+function render() {
+  const d = deck();
+  renderCounts();
+
+  if (!d.length) {
+    $("stage").innerHTML = `<div class="empty">
+      <h2>Không còn thẻ nào</h2>
+      <p>Bỏ lọc "chỉ câu chưa thuộc" hoặc chọn nhóm khác để tiếp tục ôn.</p>
+    </div>`;
+    ["flip", "prev", "next", "markNo", "markYes", "answerBtn"].forEach(i => $(i).disabled = true);
+    return;
+  }
+  ["flip", "prev", "next", "markNo", "markYes", "answerBtn"].forEach(i => $(i).disabled = false);
+
+  if (idx >= d.length) idx = 0;
+  if (idx < 0) idx = d.length - 1;
+  const card = d[idx];
+  const mark = marks[card.id];
+  const flagHtml = mark === "known"
+    ? `<span class="flag ok">thuộc rồi</span>`
+    : mark === "unknown" ? `<span class="flag">chưa thuộc</span>` : "";
+
+  const isPv = card.c === "pv" || card.c === "hr" || card.c === "th" || card.c === "doc";
+  let exHtml = "";
+  if (showExamples && (card.life || card.code)) {
+    exHtml = `<div class="examples">` +
+      (card.life ? `<div class="ex-life"><span class="ex-label">${isPv ? "Tình huống thực tế" : "Đời thực"}</span><p>${card.life}</p></div>` : "") +
+      (card.code ? `<div class="ex-code"><span class="ex-label">${isPv ? "Câu mẫu / Minh họa" : "Ví dụ code"}</span><pre><code>${escHtml(card.code)}</code></pre></div>` : "") +
+      `</div>`;
+  }
+
+  $("stage").innerHTML = `
+    <div class="meta">
+      <span class="cat">${CATS[card.c]}</span>
+      ${flagHtml}${answers[card.id] ? `<span class="flag ans">đã trả lời</span>` : ""}
+      <span class="pos">${idx + 1} / ${d.length}</span>
+    </div>
+    <article class="card">
+      <h2 class="q">${escHtml(card.q)}</h2>
+      ${revealed
+        ? `<div class="answer">${card.a}${exHtml}</div>`
+        : `<p class="hint">Bấm <kbd>Space</kbd> hoặc nút <b>Lật thẻ</b> để xem đáp án. Dùng <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ.</p>`}
+    </article>`;
+
+  $("flip").textContent = revealed ? "Ẩn đáp án" : "Lật thẻ";
+  const daTraLoi = !!answers[card.id];
+  $("answerBtn").textContent = daTraLoi ? "Sửa trả lời" : "Trả lời";
+  $("answerBtn").classList.toggle("done", daTraLoi);
+  $("exportBtn").textContent = "Xuất bài làm (" + Object.keys(answers).length + ")";
+}
+
+function go(step) {
+  const d = deck();
+  if (!d.length) return;
+  idx = (idx + step + d.length) % d.length;
+  revealed = autoReveal;
+  render();
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function mark(value) {
+  const d = deck();
+  if (!d.length) return;
+  const card = d[idx];
+  marks[card.id] = marks[card.id] === value ? undefined : value;
+  if (marks[card.id] === undefined) delete marks[card.id];
+  save();
+  if (onlyUnknown && value === "known") { revealed = autoReveal; render(); }
+  else go(1);
+}
+
+$("flip").addEventListener("click", () => { revealed = !revealed; render(); });
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+$("markNo").addEventListener("click", () => mark("unknown"));
+$("markYes").addEventListener("click", () => mark("known"));
+
+$("onlyUnknown").addEventListener("change", e => {
+  onlyUnknown = e.target.checked; idx = 0; revealed = autoReveal; render();
+});
+$("autoReveal").addEventListener("change", e => {
+  autoReveal = e.target.checked;
+  if (autoReveal && !revealed) { revealed = true; render(); }
+});
+$("showExamples").addEventListener("change", e => {
+  showExamples = e.target.checked;
+  render();
+});
+
+$("shuffle").addEventListener("click", () => {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  idx = 0; revealed = autoReveal; render();
+});
+
+$("reset").addEventListener("click", () => {
+  marks = {}; save(); render();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "Escape") {
+    if (ansOpen()) dongAns();
+    else if (expOpen()) dongExport();
+    else if (catsOpen()) closeCats();
+    return;
+  }
+  if (catsOpen() || anyDialogOpen()) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); revealed = !revealed; render(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  else if (e.key === "1") { mark("unknown"); }
+  else if (e.key === "2") { mark("known"); }
+});
+
+/* ---------------- bài làm của người học ---------------- */
+const ANS_KEY = "mes-flashcards-answers";
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(ANS_KEY) || "{}") || {}; } catch (e) { answers = {}; }
+function saveAnswers() {
+  try { localStorage.setItem(ANS_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function theCardHienTai() {
+  const d = deck();
+  return d.length ? d[Math.min(idx, d.length - 1)] : null;
+}
+
+function ansOpen() { return !$("ansOverlay").hidden; }
+function expOpen() { return !$("expOverlay").hidden; }
+function anyDialogOpen() { return ansOpen() || expOpen(); }
+
+function moAns() {
+  const card = theCardHienTai();
+  if (!card) return;
+  $("ansCat").textContent = CATS[card.c] || "";
+  $("ansQ").textContent = card.q;
+  $("ansText").value = (answers[card.id] && answers[card.id].t) || "";
+  $("ansDelete").hidden = !answers[card.id];
+  $("ansOverlay").hidden = false;
+  setTimeout(() => $("ansText").focus(), 0);
+}
+function dongAns() { $("ansOverlay").hidden = true; }
+
+function luuAns() {
+  const card = theCardHienTai();
+  if (!card) return;
+  const t = $("ansText").value.trim();
+  if (t) answers[card.id] = { t: t, at: new Date().toISOString() };
+  else delete answers[card.id];
+  saveAnswers();
+  dongAns();
+  render();
+}
+
+function xoaAns() {
+  const card = theCardHienTai();
+  if (!card) return;
+  delete answers[card.id];
+  saveAnswers();
+  dongAns();
+  render();
+}
+
+$("answerBtn").addEventListener("click", moAns);
+$("ansCancel").addEventListener("click", dongAns);
+$("ansSave").addEventListener("click", luuAns);
+$("ansDelete").addEventListener("click", xoaAns);
+$("ansOverlay").addEventListener("click", e => { if (e.target === $("ansOverlay")) dongAns(); });
+$("ansText").addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); luuAns(); }
+});
+
+/* ---------------- xuất bài làm ---------------- */
+function hai(n) { return String(n).padStart(2, "0"); }
+
+function dungBaiLam() {
+  const now = new Date();
+  const stamp = now.getFullYear() + "-" + hai(now.getMonth() + 1) + "-" + hai(now.getDate()) +
+                " " + hai(now.getHours()) + ":" + hai(now.getMinutes());
+  const daLam = CARDS.filter(c => answers[c.id]);
+  const vach = "=".repeat(68);
+  const gach = "-".repeat(68);
+
+  let out = [];
+  out.push("BÀI LÀM ÔN PHỎNG VẤN — IT nhà máy / ERP / MES");
+  out.push("Xuất lúc: " + stamp);
+  out.push("Số câu đã trả lời: " + daLam.length + " / " + CARDS.length);
+  out.push("");
+  out.push("YÊU CẦU CHẤM: với mỗi câu, chấm điểm trên thang 10, chỉ rõ chỗ đúng,");
+  out.push("chỗ thiếu, chỗ sai, và viết lại phần còn yếu cho đúng mức phỏng vấn.");
+  out.push("");
+
+  daLam.forEach((c, i) => {
+    out.push(vach);
+    out.push("[" + (i + 1) + "] NHÓM: " + (CATS[c.c] || c.c) + "   |   MÃ THẺ: " + c.id);
+    out.push("CÂU HỎI: " + c.q);
+    out.push(gach);
+    out.push("TRẢ LỜI CỦA TÔI:");
+    out.push(answers[c.id].t);
+    out.push("");
+  });
+
+  if (!daLam.length) out.push("(chưa có câu nào được trả lời)");
+  return out.join("\n");
+}
+
+function moExport() {
+  const n = Object.keys(answers).length;
+  $("expText").value = dungBaiLam();
+  $("expNote").textContent = n
+    ? "Bấm Tải file để lưu .txt, hoặc Chép toàn bộ rồi dán thẳng vào khung chat cho Claude chấm."
+    : "Chưa có câu nào được trả lời. Bấm Trả lời ở từng thẻ để nhập bài làm trước.";
+  $("expDownload").disabled = !n;
+  $("expCopy").disabled = !n;
+  $("expOverlay").hidden = false;
+}
+function dongExport() { $("expOverlay").hidden = true; }
+
+$("exportBtn").addEventListener("click", moExport);
+$("expClose").addEventListener("click", dongExport);
+$("expOverlay").addEventListener("click", e => { if (e.target === $("expOverlay")) dongExport(); });
+
+$("expCopy").addEventListener("click", () => {
+  const txt = $("expText").value;
+  const xong = () => { $("expCopy").textContent = "Đã chép"; setTimeout(() => $("expCopy").textContent = "Chép toàn bộ", 1600); };
+  try {
+    navigator.clipboard.writeText(txt).then(xong, () => { $("expText").select(); });
+  } catch (e) {
+    $("expText").select();
+  }
+});
+
+$("expDownload").addEventListener("click", async () => {
+  const now = new Date();
+  const ten = "bai-lam-phong-van-" + now.getFullYear() + hai(now.getMonth() + 1) + hai(now.getDate())
+            + "-" + hai(now.getHours()) + hai(now.getMinutes()) + ".txt";
+  const noiDung = "\uFEFF" + dungBaiLam();
+  const bao = t => { $("expNote").textContent = t; };
+
+  // Ban chay tren claude.ai: luu qua co che tai file cua nen tang.
+  if (window.claude && typeof window.claude.use === "function") {
+    try {
+      const dl = await window.claude.use("downloads");
+      if (dl) {
+        await dl.save({ filename: ten, data: noiDung });
+        bao("Đã lưu file " + ten);
+        return;
+      }
+    } catch (err) {
+      const code = err && err.code;
+      if (code === "declined") bao("Chưa lưu — hộp xác nhận đã bị bỏ qua.");
+      else if (code === "rate_limited") bao("Nền tảng đang bận, thử lại sau một lát.");
+      else bao("Không lưu được file ở đây. Dùng nút Chép toàn bộ rồi dán vào khung chat.");
+      return;
+    }
+  }
+
+  // Ban HTML mo truc tiep tu may: tai bang blob.
+  try {
+    const blob = new Blob([noiDung], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = ten;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    bao("Đã tải " + ten);
+  } catch (e) {
+    $("expText").select();
+    bao("Không tải được file. Dùng nút Chép toàn bộ rồi dán vào khung chat.");
+  }
+});
+
+/* ---------------- giao diện sáng / tối ---------------- */
+const THEME_KEY = "mes-flashcards-theme";
+const hostTheme = document.documentElement.getAttribute("data-theme");
+const THEME_LABEL = { auto: "Giao diện: tự động", light: "Giao diện: sáng", dark: "Giao diện: tối" };
+let theme = "auto";
+try { theme = localStorage.getItem(THEME_KEY) || "auto"; } catch (e) {}
+if (!THEME_LABEL[theme]) theme = "auto";
+
+function applyTheme() {
+  const root = document.documentElement;
+  if (theme === "auto") {
+    if (hostTheme) root.setAttribute("data-theme", hostTheme);
+    else root.removeAttribute("data-theme");
+  } else {
+    root.setAttribute("data-theme", theme);
+  }
+  $("theme").textContent = THEME_LABEL[theme];
+}
+
+$("theme").addEventListener("click", () => {
+  theme = theme === "auto" ? "dark" : theme === "dark" ? "light" : "auto";
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  applyTheme();
+});
+
+applyTheme();
+renderCats();
+render();
+</script>
+
+</body>
+</html>
